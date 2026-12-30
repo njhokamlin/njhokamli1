@@ -1,0 +1,170 @@
+@font-face {
+    font-family: "Readex Pro";
+    src: url("../fonts/ReadexPro-VariableFont_HEXP,wght.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+:root[data-theme="light"] {
+    --bg: #dfe1e3;
+    --surface: rgba(255, 255, 255, .28);
+    --surface-2: transparent;
+    --text: #111315;
+    --text-dim: #526379;
+}
+
+:root[data-theme="dark"] {
+    --bg: #0d0e11;
+    --surface: rgba(255, 255, 255, .06);
+    --surface-2: transparent;
+    --text: #f1f2f4;
+    --text-dim: #a9b0ba;
+}
+
+body {
+    font-family: "Readex Pro", system-ui, "Segoe UI", Tahoma, sans-serif;
+    text-shadow: 0 0 10px rgba(255, 255, 255, .6);
+}
+
+:root[data-theme="dark"] body {
+    text-shadow: 0 0 10px rgba(0, 0, 0, .7);
+}
+
+#liquid-glass-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100vh;
+    height: 100lvh;
+    pointer-events: none;
+}
+
+.glass {
+    border-radius: 32px;
+    border-color: color-mix(in srgb, var(--text) 16%, transparent);
+    background: transparent;
+}
+
+.header__inner.glass {
+    width: min(760px, calc(100% - 24px));
+    min-height: 64px;
+    padding-inline: 16px;
+    border-radius: 99px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.site-header {
+    background: transparent;
+    border: 0;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+.community-hero,
+.resources-hero,
+.tools-hero,
+.section--tinted,
+.process-section,
+.closing-band {
+    border-block-end-color: transparent;
+    background: transparent;
+}
+
+.button.glass,
+.badge.glass,
+.subject.glass,
+.community-category.glass,
+.resource-search.glass,
+.tools-search.glass,
+.icon-button.glass,
+.menu-button.glass,
+.grade-course__remove.glass,
+.bibliography-doi__button.glass,
+.bibliography-copy.glass,
+.bibliography-item__remove.glass {
+    border-radius: 99px;
+}
+
+.button.glass {
+    border-color: color-mix(in srgb, var(--text) 24%, transparent);
+    color: var(--text);
+}
+
+.card.glass,
+.community-card.glass,
+.community-empty.glass,
+.community-hero__copy.glass,
+.community-article__content.glass,
+.community-article__back.glass,
+.resource-card.glass,
+.resource-section.glass,
+.resource-search.glass,
+.resources-hero__copy.glass,
+.tools-hero__inner.glass,
+.tools-search.glass,
+.tool-card.glass,
+.grade-result.glass,
+.grade-course.glass,
+.bibliography-panel.glass,
+.bibliography-item.glass,
+.quiz-runner.glass,
+.quiz-mode-card.glass,
+.quiz-question.glass,
+.quiz-result.glass,
+.step.glass,
+.resource-item.glass,
+.button.glass,
+.badge.glass,
+.subject.glass,
+.icon-button.glass,
+.menu-button.glass,
+.closing-band__inner.glass {
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+.step.glass {
+    border: 1px solid var(--line);
+}
+
+.card.glass:hover,
+.community-card.glass:hover,
+.resource-card.glass:hover,
+.tool-card.glass:hover {
+    border-color: var(--accent);
+    box-shadow: none;
+}
+
+.closing-band {
+    color: var(--text);
+}
+
+.closing-band__inner.glass {
+    padding: clamp(28px, 5vw, 56px);
+    border: 1px solid var(--line);
+}
+
+.closing-band .eyebrow {
+    color: var(--accent-text);
+    opacity: 1;
+}
+
+.hero::before {
+    background: none;
+    mask-image: none;
+}
+
+.no-gl .glass {
+    background: rgba(255, 255, 255, .4);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+:root[data-theme="dark"] .no-gl .glass {
+    background: rgba(255, 255, 255, .08);
+}

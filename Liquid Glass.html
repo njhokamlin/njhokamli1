@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Liquid Glass</title>
+<meta name="claude:search" content="A one-page website with a colorless liquid glass design for a made-up studio called Prism. Clear water-like droplets follow the pointer and merge with the glass menu, buttons and cards, drawn with WebGL.">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#dfe1e3;color:#111315;font:17px/1.55 system-ui,-apple-system,sans-serif;text-shadow:0 0 10px rgba(255,255,255,.6)}
+canvas{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-1}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid #111315;outline-offset:3px}
+h1{font-size:clamp(46px,10vw,112px);line-height:.98;letter-spacing:-.04em;margin:0 0 24px}
+h2{font-size:clamp(30px,5vw,52px);letter-spacing:-.03em;line-height:1.1;margin:0 0 28px}
+h3{margin:0 0 8px;font-size:22px}
+p{margin:0}
+.glass{border-radius:32px}
+.no-gl .glass{background:rgba(255,255,255,.4);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<style>
+nav{position:fixed;z-index:2;top:14px;left:50%;transform:translateX(-50%);width:min(760px,calc(100% - 24px));box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;padding:10px 12px 10px 24px;border-radius:99px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:15px}
+nav div{display:flex;gap:clamp(10px,3vw,28px);align-items:center}
+.btn{display:inline-block;padding:13px 26px;border-radius:99px;font-weight:600;white-space:nowrap}
+nav .btn{padding:7px 16px;background:#111315;color:#fff;text-shadow:none}
+@media(max-width:520px){nav .hide{display:none}}
+</style>
+<nav class="glass"><a href="#top"><b>Prism</b></a><div><a class="hide" href="#work">Work</a><a class="hide" href="#about">Approach</a><a class="btn" href="#contact">Contact</a></div></nav>
+
+<style>
+main{width:min(1040px,calc(100% - 40px));margin:0 auto}
+section{padding:90px 0;scroll-margin-top:20px}
+.hero{min-height:100vh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.hero p{max-width:520px;font-size:20px}
+.row{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:36px}
+</style>
+<main id="top">
+<section class="hero">
+<h1>Design that<br>flows like water.</h1>
+<p>Prism is a sample design studio, here to show a whole website made of liquid glass.</p>
+<div class="row"><a class="btn glass" href="#work">See the work</a><a class="btn glass" href="#contact">Start a project</a></div>
+</section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.card{padding:34px 30px;min-height:220px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end}
+</style>
+<section id="work">
+<h2>Selected work</h2>
+<div class="cards">
+<article class="card glass"><h3>Tidal</h3><p>A calm weather app where the forecast moves like water.</p></article>
+<article class="card glass"><h3>Orchard</h3><p>An online shop for a small fruit grower, built around the seasons.</p></article>
+<article class="card glass"><h3>Nightline</h3><p>Identity and tickets for a late summer music festival.</p></article>
+</div>
+</section>
+
+<style>
+.panel{padding:clamp(30px,6vw,64px)}
+ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px}
+</style>
+<section id="about">
+<div class="panel glass">
+<h2>Our approach</h2>
+<ol>
+<li><h3>1. Listen</h3><p>We learn what you make and who it is for.</p></li>
+<li><h3>2. Shape</h3><p>We sketch, test and refine until it feels obvious.</p></li>
+<li><h3>3. Ship</h3><p>We build it, launch it and stay close afterwards.</p></li>
+</ol>
+</div>
+</section>
+
+<style>
+#contact{text-align:center;min-height:70vh}
+</style>
+<section id="contact">
+<div class="panel glass">
+<h2>Have something in mind?</h2>
+<p>This is placeholder text. Your email or booking link goes here.</p>
+<div class="row"><a class="btn glass" href="#top">Back to top</a></div>
+</div>
+</section>
+</main>
+
+<script>
+const cv=document.getElementById('c'),gl=cv.getContext('webgl',{antialias:false});
+const N=6,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+const fs=`
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform vec2 res;uniform float px,time,scroll;
+uniform vec4 r[${N}];uniform float rad[${N}];uniform vec3 drop[5];
+vec3 scene(vec2 p){
+  vec2 q=(p+vec2(0.,scroll*.45))/px;
+  float t=time*.12;
+  float w=q.y+46.*sin(q.x/190.+t)+28.*sin(q.x/83.-q.y/240.-t*1.4);
+  float line=1.-smoothstep(.6,1.9,abs(fract(w/34.)-.5)*34.);
+  float shade=.5+.5*sin(q.x/310.+sin(q.y/260.+t));
+  vec3 c=mix(vec3(.82,.83,.845),vec3(.95,.953,.958),shade);
+  return c-line*.2;
+}
+vec3 frost(vec2 p){
+  vec3 c=vec3(0.);
+  for(int i=0;i<8;i++){
+    float f=float(i),a=f*2.39996;
+    c+=scene(p+vec2(cos(a),sin(a))*sqrt((f+.5)/8.)*1.6*px);
+  }
+  return c/8.;
+}
+float box(vec2 p,vec4 b,float k){vec2 q=abs(p-b.xy)-b.zw+k;return length(max(q,0.))+min(max(q.x,q.y),0.)-k;}
+float smin(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}
+float field(vec2 p){
+  float d=1e5,k=30.*px;
+  for(int i=0;i<${N};i++)d=smin(d,box(p,r[i],rad[i]),k);
+  for(int i=0;i<5;i++)d=smin(d,length(p-drop[i].xy)-drop[i].z,k*1.5);
+  // slow ripple along every edge
+  return d+1.7*px*sin(p.x/(37.*px)+time*1.9)*sin(p.y/(29.*px)-time*1.4);
+}
+void main(){
+  vec2 p=vec2(gl_FragCoord.x,res.y-gl_FragCoord.y);
+  float d=field(p);
+  if(d>1.){
+    float sh=field(p-vec2(5.*px,16.*px));
+    gl_FragColor=vec4(scene(p)*(1.-.17*exp(-max(sh,0.)/(16.*px))),1.);return;
+  }
+  vec2 e=vec2(1.5*px,0.);
+  vec2 g=vec2(field(p+e.xy)-field(p-e.xy),field(p+e.yx)-field(p-e.yx));
+  vec2 n=g/max(length(g),1e-4);
+  float t=clamp(-d/(34.*px),0.,1.);
+  vec3 col=frost(p-n*pow(1.-t,2.2)*58.*px);
+  col=mix(col,vec3(1.),.1);
+  float facing=dot(n,normalize(vec2(-.6,-.8)));
+  col-=pow(1.-t,2.)*.2*(1.-.6*abs(facing));      // darker curved edge
+  col+=(1.-smoothstep(0.,2.4*px,-d))*pow(abs(facing),2.)*.7;
+  col+=smoothstep(.55,.95,1.-t)*pow(max(-facing,0.),3.)*.3; // light focused on the far side
+  col+=pow(1.-t,3.)*pow(max(facing,0.),8.)*.55;  // glint
+  gl_FragColor=vec4(mix(col,scene(p),smoothstep(-1.,1.,d)),1.);
+}`;
+function start(){
+  const prog=gl.createProgram();
+  for(const[type,src]of[[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){
+    const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
+    if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){console.error(gl.getShaderInfoLog(s));return false;}
+    gl.attachShader(prog,s);
+  }
+  gl.linkProgram(prog);
+  if(!gl.getProgramParameter(prog,gl.LINK_STATUS)){console.error(gl.getProgramInfoLog(prog));return false;}
+  gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  const a=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+  const U=n=>gl.getUniformLocation(prog,n);
+  const u={res:U('res'),px:U('px'),time:U('time'),scroll:U('scroll'),r:U('r'),rad:U('rad'),drop:U('drop')};
+  const panels=[...document.querySelectorAll('.glass')];
+  // two droplets trail the pointer, three drift on their own
+  let mx=innerWidth*.82,my=innerHeight*.3;
+  const lead={x:mx,y:my},tail={x:mx,y:my},drops=new Float32Array(15);
+  for(const t of['pointermove','pointerdown'])addEventListener(t,e=>{mx=e.clientX;my=e.clientY;},{passive:true});
+  function frame(now){
+    const px=Math.min(devicePixelRatio||1,1.5);
+    const w=Math.round(cv.clientWidth*px),h=Math.round(cv.clientHeight*px);
+    if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;gl.viewport(0,0,w,h);}
+    const r=new Float32Array(N*4).fill(-1e5),rad=new Float32Array(N);
+    let i=0;
+    for(const el of panels){
+      const b=el.getBoundingClientRect();
+      if(b.bottom<-40||b.top>innerHeight+40||i>=N)continue;
+      const hw=b.width/2,hh=b.height/2;
+      r.set([(b.left+hw)*px,(b.top+hh)*px,hw*px,hh*px],i*4);
+      rad[i++]=Math.min(parseFloat(getComputedStyle(el).borderRadius),hw,hh)*px;
+    }
+    for(;i<N;i++)r.set([-1e5,-1e5,0,0],i*4);
+    gl.uniform2f(u.res,w,h);gl.uniform1f(u.px,px);gl.uniform1f(u.time,still?0:now/1000);
+    gl.uniform1f(u.scroll,scrollY*px);gl.uniform4fv(u.r,r);gl.uniform1fv(u.rad,rad);
+    const k=Math.min(1,Math.max(.6,innerWidth/900)),T=still?0:now/1000;
+    lead.x+=(mx-lead.x)*.12;lead.y+=(my-lead.y)*.12;
+    tail.x+=(lead.x-tail.x)*.09;tail.y+=(lead.y-tail.y)*.09;
+    const set=(j,x,y,z)=>drops.set([x*px,y*px,z*k*px],j*3);
+    set(0,lead.x,lead.y,48);set(1,tail.x,tail.y,28);
+    [[.13,.3,62],[.84,.74,84],[.2,.86,40]].forEach(([x,y,z],j)=>set(j+2,
+      x*innerWidth+50*Math.sin(T*.37+j*2),y*innerHeight+60*Math.sin(T*.29+j*4),z));
+    gl.uniform3fv(u.drop,drops);
+    gl.drawArrays(gl.TRIANGLES,0,3);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  return true;
+}
+if(!gl||!start())document.body.classList.add('no-gl');
+</script>
+</body>
+</html>

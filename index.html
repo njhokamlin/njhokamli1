@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ننجحوا كاملين | محاكيات علمية وأدوات لطلبة الجامعات المغربية</title>
+    <meta
+      name="description"
+      content="ننجحوا كاملين منصة مجانية لطلبة الجامعات المغربية: محاكيات علمية تفاعلية، أدوات ذكية، وموارد منتقاة."
+    />
+    <meta
+      name="theme-color"
+      content="#0B0F16"
+      media="(prefers-color-scheme: dark)"
+    />
+    <meta
+      name="theme-color"
+      content="#F6F8FC"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      property="og:title"
+      content="ننجحوا كاملين | محاكيات علمية وأدوات لطلبة الجامعات المغربية"
+    />
+    <meta
+      property="og:description"
+      content="جرّب، أخطئ، أعد المحاولة، وانجح معنا كاملين."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="images/logo-small.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/home.css" />
+    <link rel="stylesheet" href="css/liquid-glass.css" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("theme");
+          var theme =
+            stored === "light" || stored === "dark"
+              ? stored
+              : matchMedia("(prefers-color-scheme: light)").matches
+                ? "light"
+                : "dark";
+          document.documentElement.dataset.theme = theme;
+        } catch (error) {
+          document.documentElement.dataset.theme = "dark";
+        }
+        try {
+          if (sessionStorage.getItem("home-splash-seen") === "true") {
+            document.documentElement.dataset.splashSeen = "true";
+          }
+        } catch (error) {}
+      })();
+    </script>
+    <script src="js/main.js" defer></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js" defer></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js" defer></script>
+    <script src="js/firebase-config.js" defer></script>
+    <script src="js/firebase-client.js" defer></script>
+    <script src="js/community-content.js" defer></script>
+    <script src="js/home.js" defer></script>
+    <script src="js/liquid-glass.js" defer></script>
+  </head>
+  <body>
+    <div
+      class="splash"
+      data-splash
+      role="dialog"
+      aria-label="شاشة البداية"
+      aria-modal="true"
+    >
+      <div class="splash__mark" aria-label="ننجحوا كاملين">
+        <svg class="splash__svg" viewBox="0 0 512 512" aria-hidden="true">
+          <path
+            class="splash__letter"
+            fill="none"
+            stroke="var(--accent)"
+            stroke-width="86"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M451 27 L451 297 C451 420 370 485 255 485 C130 485 61 400 61 290 C61 248 71 215 88 190"
+          />
+          <circle
+            class="splash__ball"
+            cx="251"
+            cy="430"
+            r="72"
+            fill="var(--accent)"
+          />
+          <circle
+            class="splash__burst"
+            cx="251"
+            cy="240"
+            r="72"
+            fill="none"
+            stroke="var(--accent)"
+            stroke-width="12"
+          />
+          <circle
+            class="splash__point"
+            cx="251"
+            cy="240"
+            r="72"
+            fill="var(--accent)"
+          />
+          <g
+            class="splash__k"
+            fill="none"
+            stroke="var(--on-accent)"
+            stroke-width="17"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            transform="translate(201 196)"
+          >
+            <path d="M82 4 L32 50" />
+            <path d="M36 46 C62 40 96 44 96 64 C96 78 86 86 68 86 L10 86" />
+          </g>
+        </svg>
+        <p class="splash__name">ننجحوا كاملين</p>
+      </div>
+    </div>
+    <a class="skip-link" href="#content" data-i18n="skip">تخطّى إلى المحتوى</a>
+    <header class="site-header" data-header>
+      <div class="container header__inner">
+        <a class="brand" href="#top" aria-label="ننجحوا كاملين">
+          <img
+            class="brand__logo"
+            src="images/logo.svg"
+            width="36"
+            height="36"
+            alt=""
+          />
+          <span class="brand__name" data-i18n="brand">ننجحوا كاملين</span>
+        </a>
+        <nav
+          class="site-nav"
+          id="primary-menu"
+          data-menu
+          aria-label="التنقل الرئيسي"
+        >
+          <a
+            href="pages/simulators/simulators.html"
+            data-nav-link
+            data-i18n="nav.simulators"
+            >المحاكيات</a
+          >
+          <a href="tools/index.html" data-nav-link data-i18n="nav.tools">الأدوات</a>
+          <a
+            href="pages/resources/index.html"
+            data-nav-link
+            data-i18n="nav.resources"
+            >الموارد</a
+          >
+          <a href="pages/virtual-teacher/index.html" data-nav-link>المعلم الافتراضي</a>
+          <a href="#how" data-nav-link data-i18n="nav.how">كيف يعمل؟</a>
+        </nav>
+        <div class="header__actions">
+          <button
+            class="icon-button"
+            type="button"
+            data-theme-toggle
+            aria-pressed="false"
+            aria-label="تبديل المظهر"
+            data-i18n-aria-label="theme.toggle"
+          >
+            <svg class="icon icon--sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+              ></path>
+            </svg>
+            <svg class="icon icon--moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"
+              ></path>
+            </svg>
+            <span class="sr-only">تبديل المظهر</span>
+          </button>
+          <button
+            class="menu-button"
+            type="button"
+            data-menu-toggle
+            aria-expanded="false"
+            aria-controls="primary-menu"
+            aria-label="فتح القائمة"
+          >
+            <span></span><span></span><span></span>
+            <span class="sr-only">فتح القائمة</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="content">
+      <section class="hero" id="top">
+        <div class="container hero__grid">
+          <div class="hero__copy">
+            <span class="badge badge--accent" data-i18n="hero.badge"
+              >مجاني · بدون حساب</span
+            >
+            <h1 data-i18n="hero.title">
+              المختبر الذي يعيش <span class="text-accent">في جيبك</span>
+            </h1>
+            <p class="hero__lead" data-i18n="hero.description">
+              محاكيات علمية تفاعلية، وأدوات ذكية، وموارد مجانية لطلبة الجامعات
+              المغربية. جرّب، أخطئ، أعد المحاولة، وانجح معنا كاملين.
+            </p>
+            <div class="hero__actions">
+              <a
+                class="button button--primary"
+                href="#simulators"
+                data-i18n="hero.primary"
+                >جرّب المحاكيات <span aria-hidden="true">←</span></a
+              >
+              <a
+                class="button button--secondary"
+                href="#tools"
+                data-i18n="hero.secondary"
+                >استكشف الأدوات</a
+              >
+            </div>
+            <div class="hero__note">
+              <span class="status-dot" aria-hidden="true"></span
+              ><span data-i18n="hero.note"
+                >مصمم للجامعة المغربية، ومفتوح للجميع</span
+              >
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <svg viewBox="0 0 520 520" role="presentation">
+              <defs>
+                <pattern
+                  id="grid"
+                  width="32"
+                  height="32"
+                  patternUnits="userSpaceOnUse"
+                >
+                  <path
+                    d="M32 0H0V32"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1"
+                  ></path>
+                </pattern>
+                <filter id="soft">
+                  <feGaussianBlur stdDeviation="1.5"></feGaussianBlur>
+                </filter>
+              </defs>
+              <rect
+                width="520"
+                height="520"
+                fill="url(#grid)"
+                opacity=".22"
+              ></rect>
+              <g class="hero-art__rings" fill="none" stroke="currentColor">
+                <circle cx="260" cy="260" r="188" opacity=".3"></circle>
+                <circle cx="260" cy="260" r="132" opacity=".42"></circle>
+                <circle cx="260" cy="260" r="76" opacity=".6"></circle>
+              </g>
+              <path
+                class="hero-art__wave"
+                d="M45 278 C100 180 140 370 196 260 S292 150 340 260 S420 360 480 236"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              ></path>
+              <g class="hero-art__orbit hero-art__orbit--one">
+                <circle cx="448" cy="260" r="7" fill="currentColor"></circle>
+              </g>
+              <g class="hero-art__orbit hero-art__orbit--two">
+                <circle cx="260" cy="128" r="5" fill="currentColor"></circle>
+              </g>
+              <g class="hero-art__orbit hero-art__orbit--three">
+                <circle cx="260" cy="184" r="4" fill="currentColor"></circle>
+              </g>
+              <circle
+                cx="260"
+                cy="260"
+                r="18"
+                fill="currentColor"
+                opacity=".16"
+                filter="url(#soft)"
+              ></circle>
+              <circle cx="260" cy="260" r="6" fill="currentColor"></circle>
+            </svg>
+            <div class="hero-art__label">
+              <span>01</span><span>المختبر / الميدان</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="simulators" data-reveal>
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">01 / استكشاف</span>
+              <h2 data-i18n="simulators.title">
+                محاكيات <span class="text-accent">علمية</span>
+              </h2>
+            </div>
+            <p data-i18n="simulators.description">
+              جرّب، أخطئ، أعد المحاولة، دون أن تكسر شيئًا.
+            </p>
+          </div>
+          <div class="card-grid card-grid--three">
+            <article class="card card--live">
+              <div class="card__top">
+                <span class="subject">فيزياء وكيمياء</span
+                ><span class="badge badge--accent">متاح الآن</span>
+              </div>
+              <div class="card__icon">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="2"></circle>
+                  <ellipse cx="12" cy="12" rx="10" ry="4"></ellipse>
+                  <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"></ellipse>
+                  <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"></ellipse>
+                </svg>
+              </div>
+              <h3 class="card__title">محاكي الذرة</h3>
+              <p>استكشف مكونات الذرة والمدارات بطريقة تفاعلية.</p>
+              <a class="home-card-link" href="pages/simulators/atomic/index.html">افتح المحاكي <span aria-hidden="true">←</span></a>
+            </article>
+            <article class="card card--live">
+              <div class="card__top">
+                <span class="subject">كيمياء</span
+                ><span class="badge badge--accent">متاح الآن</span>
+              </div>
+              <div class="card__icon">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7"></path>
+                  <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"></ellipse>
+                </svg>
+              </div>
+              <h3 class="card__title">مختبر المدارات الذرية</h3>
+              <p>شاهد أشكال المدارات الذرية والتهجين في الفضاء.</p>
+              <a class="home-card-link" href="pages/simulators/orbital-sim/index.html">افتح المختبر <span aria-hidden="true">←</span></a>
+            </article>
+            <article class="card card--live">
+              <div class="card__top">
+                <span class="subject">ميكانيكا</span
+                ><span class="badge badge--accent">متاح الآن</span>
+              </div>
+              <div class="card__icon">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3v18M5 7h14M7 7l-4 9h8L7 7Zm10 0-4 9h8l-4-9Z"></path>
+                </svg>
+              </div>
+              <h3 class="card__title">مختبر ميكانيكا النقطة</h3>
+              <p>نفّذ تجارب الميكانيكا، واحسب النتائج، وأنشئ تقاريرك.</p>
+              <a class="home-card-link" href="pages/simulators/tp-meca-all/index.html">افتح المختبر <span aria-hidden="true">←</span></a>
+            </article>
+          </div>
+          <p class="home-section-link"><a class="button button--secondary" href="pages/simulators/simulators.html">عرض كل المحاكيات <span aria-hidden="true">←</span></a></p>
+        </div>
+      </section>
+
+      <section class="section section--tinted" id="tools" data-reveal>
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">02 / تنظيم</span>
+              <h2 data-i18n="tools.title">
+                أدوات <span class="text-accent">الدراسة</span>
+              </h2>
+            </div>
+            <p>أشياء صغيرة تجعل الفصل الدراسي أسهل.</p>
+            <a class="button button--secondary" href="tools/index.html">اكتشف الأدوات الجاهزة <span aria-hidden="true">←</span></a>
+          </div>
+          <div class="card-grid card-grid--three">
+            <article class="card card--live">
+              <div class="card__top">
+                <span class="card__index">جاهز</span><span class="badge badge--accent">متاح الآن</span>
+              </div>
+              <h3 class="card__title">اختبار مستوى اللغة الإنجليزية</h3>
+              <p>أجب عن الأسئلة لتتعرف على مستواك الحالي.</p>
+              <a class="home-card-link" href="pages/quizzes/quiz.html?id=english-level">ابدأ الاختبار <span aria-hidden="true">←</span></a>
+            </article>
+            <article class="card card--live">
+              <div class="card__top">
+                <span class="card__index">جاهز</span><span class="badge badge--accent">متاح الآن</span>
+              </div>
+              <h3 class="card__title">دليل الأدوات والمحاكيات</h3>
+              <p>تصفّح الأدوات الجاهزة للاستخدام في مكان واحد.</p>
+              <a class="home-card-link" href="tools/index.html">استكشف الأدوات <span aria-hidden="true">←</span></a>
+            </article>
+            <article class="card card--live">
+              <div class="card__top">
+                <span class="card__index">جاهز</span
+                ><span class="badge badge--accent">متاح الآن</span>
+              </div>
+              <h3 class="card__title">
+                حاسبة النقاط <span>(Calculatrice de notes)</span>
+              </h3>
+              <p>احسب معدلك مع إمكانية تعديل المعاملات وإضافة المواد أو حذفها.</p>
+              <a class="home-card-link" href="tools/grade-calculator.html">احسب معدلك <span aria-hidden="true">←</span></a>
+            </article>
+            <article class="card card--soon">
+              <div class="card__top">
+                <span class="card__index">01</span
+                ><span class="badge">قريبًا</span>
+              </div>
+              <h3 class="card__title">العدّ التنازلي للامتحانات</h3>
+              <p>جدول مراجعة يوزّع الأيام حسب معامل كل مادة.</p>
+            </article>
+            <article class="card card--soon">
+              <div class="card__top">
+                <span class="card__index">02</span
+                ><span class="badge">قريبًا</span>
+              </div>
+              <h3 class="card__title">
+                مؤقّت المراجعة <span>(Pomodoro)</span>
+              </h3>
+              <p>جلسات تركيز قصيرة مع تتبّع ساعات الدراسة.</p>
+            </article>
+            <article class="card card--live">
+              <div class="card__top">
+                <span class="card__index">جاهز</span
+                ><span class="badge badge--accent">متاح الآن</span>
+              </div>
+              <h3 class="card__title">
+                مولّد المراجع <span>(Bibliographie)</span>
+              </h3>
+              <p>ألصق DOI لاسترجاع بيانات المصدر وإنشاء المرجع بنمط التوثيق الذي تختاره.</p>
+              <a class="home-card-link" href="tools/bibliography.html">أنشئ مرجعًا <span aria-hidden="true">←</span></a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="resources" data-reveal>
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">03 / اكتشاف</span>
+              <h2 data-i18n="resources.title">
+                موارد <span class="text-accent">منتقاة</span>
+              </h2>
+            </div>
+            <p>المعلومة الجيدة في الوقت المناسب تصنع فرقًا.</p>
+            <a class="button button--secondary" href="pages/resources/index.html">افتح مكتبة الموارد <span aria-hidden="true">←</span></a>
+          </div>
+          <div class="resource-list">
+            <article class="resource-item">
+              <span class="resource-item__number">01</span>
+              <h3>ملخصات الدروس</h3>
+              <span class="badge">قريبًا</span
+              ><span class="resource-item__arrow">↗</span>
+            </article>
+            <a class="resource-item" href="pages/resources/index.html">
+              <span class="resource-item__number">02</span>
+              <h3>روابط وكتب مجانية</h3>
+              <span class="badge badge--accent">متاح الآن</span
+              ><span class="resource-item__arrow">↗</span>
+            </a>
+            <article class="resource-item">
+              <span class="resource-item__number">03</span>
+              <h3>أدلة المباريات والانتقاء</h3>
+              <span class="badge">قريبًا</span
+              ><span class="resource-item__arrow">↗</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--tinted" id="community" data-reveal>
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">04 / مجتمع الطلبة</span>
+              <h2>اقرأ، تابع، <span class="text-accent">واكتشف</span></h2>
+            </div>
+            <p>مقالات وأخبار وفرص موجهة للطلبة، تُحدّث تلقائيًا عند إضافة محتوى.</p>
+          </div>
+          <div class="card-grid card-grid--three">
+            <article class="card community-home-card">
+              <div class="card__top">
+                <span class="subject">أفكار وتجارب</span>
+                <span class="badge" data-community-status="articles">قريبًا</span>
+              </div>
+              <h3 class="card__title">مقالات</h3>
+              <p>أفكار وكتابات تساعدك على التعلّم والنمو.</p>
+              <a class="home-card-link" href="pages/articles/index.html">تصفّح المقالات <span aria-hidden="true">←</span></a>
+            </article>
+            <article class="card community-home-card">
+              <div class="card__top">
+                <span class="subject">مستجدات الجامعة</span>
+                <span class="badge" data-community-status="news">قريبًا</span>
+              </div>
+              <h3 class="card__title">أخبار</h3>
+              <p>تابع المستجدات التي تهم الطلبة والجامعة.</p>
+              <a class="home-card-link" href="pages/news/index.html">تصفّح الأخبار <span aria-hidden="true">←</span></a>
+            </article>
+            <article class="card community-home-card">
+              <div class="card__top">
+                <span class="subject">منح وإعلانات</span>
+                <span class="badge" data-community-status="chances">قريبًا</span>
+              </div>
+              <h3 class="card__title">فرص</h3>
+              <p>اكتشف فرصًا قد تساعدك في خطوتك القادمة.</p>
+              <a class="home-card-link" href="pages/chances/index.html">تصفّح الفرص <span aria-hidden="true">←</span></a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section process-section" id="how" data-reveal>
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">05 / المنهج</span>
+              <h2 data-i18n="how.title">
+                كيف <span class="text-accent">يعمل؟</span>
+              </h2>
+            </div>
+            <p>مسار بسيط من الفضول إلى الفهم.</p>
+          </div>
+          <div class="steps">
+            <div class="step">
+              <span>1</span>
+              <h3>اختر المادة</h3>
+              <p>ابدأ من المفهوم الذي تريد فهمه.</p>
+            </div>
+            <div class="step">
+              <span>2</span>
+              <h3>جرّب المحاكي بيديك</h3>
+              <p>غيّر، راقب، واكتشف العلاقة بنفسك.</p>
+            </div>
+            <div class="step">
+              <span>3</span>
+              <h3>اختبر فهمك</h3>
+              <p>حوّل التجربة إلى معرفة تبقى معك.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="closing-band" data-reveal>
+        <div class="container closing-band__inner">
+          <div>
+            <span class="eyebrow">الخطوة التالية</span>
+            <h2>
+              المختبر مفتوح.<br /><span class="text-accent"
+                >ابدأ التعلّم الآن.</span
+              >
+            </h2>
+          </div>
+          <a class="button button--secondary" href="tools/index.html">استكشف الأدوات</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer__inner">
+        <a class="brand" href="#top"
+          ><img
+            class="brand__logo"
+            src="images/logo.svg"
+            width="32"
+            height="32"
+            alt=""
+          /><span class="brand__name">ننجحوا كاملين</span></a
+        >
+        <p>مشروع طلابي مجاني لكل طلبة المغرب</p>
+        <p id="copy-right-year">© 2026</p>
+      </div>
+    </footer>
+
+    <script>
+      // Create dynamic year
+      document.getElementById('copy-right-year').textContent = '© ' + new Date().getFullYear();
+    </script>
+  </body>
+</html>

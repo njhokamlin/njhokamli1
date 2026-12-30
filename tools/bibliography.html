@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="أنشئ قائمة مراجعك الأكاديمية ورتّبها بنمط APA أو MLA أو شيكاغو.">
+  <title>منشئ قائمة المراجع | ننجحوا كاملين</title>
+  <link rel="icon" href="../images/logo-small.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../css/liquid-glass.css">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('theme');
+        var theme = stored === 'light' || stored === 'dark'
+          ? stored
+          : (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.dataset.theme = theme;
+      } catch (error) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    }());
+  </script>
+  <script src="../js/main.js" defer></script>
+  <script src="bibliography.js" defer></script>
+  <script src="../js/liquid-glass.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">تخطّى إلى المحتوى</a>
+  <header class="site-header" data-header>
+    <div class="container header__inner">
+      <a class="brand" href="../index.html" aria-label="ننجحوا كاملين">
+        <img class="brand__logo" src="../images/logo.svg" width="36" height="36" alt="">
+        <span class="brand__name">ننجحوا كاملين</span>
+      </a>
+      <nav class="site-nav" id="primary-menu" data-menu aria-label="التنقل الرئيسي">
+        <a href="../pages/simulators/simulators.html">المحاكيات</a>
+        <a href="index.html" aria-current="true">الأدوات</a>
+        <a href="../pages/resources/index.html">الموارد</a>
+        <a href="../pages/quizzes/index.html">الاختبارات</a>
+        <a href="../index.html#how">كيف يعمل؟</a>
+      </nav>
+      <div class="header__actions">
+        <button class="icon-button" type="button" data-theme-toggle aria-pressed="false" aria-label="تبديل المظهر">
+          <svg class="icon icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>
+          <svg class="icon icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"></path></svg>
+        </button>
+        <button class="menu-button" type="button" data-menu-toggle aria-expanded="false" aria-controls="primary-menu" aria-label="فتح القائمة">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="tools-hero">
+      <div class="container tools-hero__inner">
+        <div class="tools-hero__copy">
+          <span class="eyebrow">أدوات الدراسة / البحث الأكاديمي</span>
+          <h1>ألصق DOI واحصل على <span class="text-accent">مرجع جاهز</span></h1>
+          <p>استرجع بيانات المصدر تلقائيًا عبر DOI، ثم أضفها إلى قائمة مراجعك بنمط APA أو MLA أو شيكاغو.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container bibliography-content" aria-label="منشئ المراجع">
+      <div class="bibliography-panel bibliography-entry">
+        <form class="bibliography-doi" data-doi-form>
+          <div class="bibliography-panel__heading">
+            <div>
+              <span class="eyebrow">الطريقة الأسرع</span>
+              <h2>ألصق <span class="text-accent">رقم DOI</span></h2>
+            </div>
+          </div>
+          <div class="bibliography-field">
+            <label for="reference-doi">DOI أو رابط DOI</label>
+            <input id="reference-doi" name="doi" type="text" required maxlength="1000" placeholder="10.1007/springerreference_37183" autocomplete="off">
+            <small>يتطلب اتصالًا بالإنترنت. نسترجع البيانات المنشورة مع DOI ونضيف المرجع مباشرة.</small>
+          </div>
+          <button class="button button--primary bibliography-doi__button" type="submit" data-doi-button>استرجع المرجع</button>
+          <p class="bibliography-status" data-doi-status role="status" aria-live="polite"></p>
+        </form>
+
+        <p class="bibliography-or"><span>أو أدخل البيانات يدويًا</span></p>
+        <form class="bibliography-manual" data-reference-form>
+          <div class="bibliography-panel__heading">
+            <div>
+              <span class="eyebrow">إضافة يدوية</span>
+              <h2>بيانات <span class="text-accent">المصدر</span></h2>
+            </div>
+          </div>
+          <div class="bibliography-fields">
+            <div class="bibliography-field">
+              <label for="reference-type">نوع المصدر</label>
+              <select id="reference-type" name="type">
+                <option value="book">كتاب</option>
+                <option value="article">مقالة علمية</option>
+                <option value="website">موقع إلكتروني</option>
+              </select>
+            </div>
+            <div class="bibliography-field">
+              <label for="reference-authors">المؤلفون</label>
+              <input id="reference-authors" name="authors" type="text" placeholder="مثال: Smith, J.; Doe, R." autocomplete="off">
+              <small>افصل بين المؤلفين بفاصلة منقوطة. اترك الحقل فارغًا إن لم يُذكر مؤلف.</small>
+            </div>
+            <div class="bibliography-field bibliography-field--wide">
+              <label for="reference-title">عنوان المصدر</label>
+              <input id="reference-title" name="title" type="text" required maxlength="300" autocomplete="off">
+            </div>
+            <div class="bibliography-field">
+              <label for="reference-year">سنة النشر</label>
+              <input id="reference-year" name="year" type="number" min="1000" max="2100" step="1" inputmode="numeric" placeholder="مثال: 2024">
+            </div>
+            <div class="bibliography-field">
+              <label for="reference-publication" data-publication-label>دار النشر</label>
+              <input id="reference-publication" name="publication" type="text" required maxlength="200" autocomplete="off">
+            </div>
+            <div class="bibliography-field" data-periodical-field hidden>
+              <label for="reference-volume">المجلد</label>
+              <input id="reference-volume" name="volume" type="text" maxlength="30">
+            </div>
+            <div class="bibliography-field" data-periodical-field hidden>
+              <label for="reference-issue">العدد</label>
+              <input id="reference-issue" name="issue" type="text" maxlength="30">
+            </div>
+            <div class="bibliography-field" data-periodical-field hidden>
+              <label for="reference-pages">الصفحات</label>
+              <input id="reference-pages" name="pages" type="text" maxlength="30" placeholder="مثال: 12–25">
+            </div>
+            <div class="bibliography-field bibliography-field--wide">
+              <label for="reference-url">الرابط (اختياري)</label>
+              <input id="reference-url" name="url" type="url" maxlength="2000" placeholder="https://example.com">
+            </div>
+          </div>
+          <button class="button button--primary" type="submit">+ أضف إلى قائمة المراجع</button>
+        </form>
+      </div>
+
+      <section class="bibliography-panel bibliography-output" aria-labelledby="bibliography-title">
+        <div class="bibliography-panel__heading">
+          <div>
+            <span class="eyebrow">الخطوة 2</span>
+            <h2 id="bibliography-title">قائمة <span class="text-accent">المراجع</span></h2>
+          </div>
+          <p class="bibliography-count" data-reference-count aria-live="polite">0 مراجع</p>
+        </div>
+        <label class="bibliography-style" for="citation-style">
+          <span>نمط التوثيق</span>
+          <select id="citation-style" data-citation-style>
+            <option value="apa">APA (الإصدار السابع)</option>
+            <option value="mla">MLA (الإصدار التاسع)</option>
+            <option value="chicago">شيكاغو (المؤلف-التاريخ)</option>
+          </select>
+        </label>
+        <div class="bibliography-items" data-reference-list></div>
+        <label class="bibliography-result-label" for="bibliography-result">النص المنسّق (مرتب أبجديًا)</label>
+        <textarea id="bibliography-result" class="bibliography-result" data-bibliography-result rows="9" readonly placeholder="ستظهر مراجعك هنا بعد إضافتها."></textarea>
+        <button class="button button--primary bibliography-copy" type="button" data-copy-bibliography disabled>انسخ قائمة المراجع</button>
+        <p class="bibliography-status" data-bibliography-status role="status" aria-live="polite"></p>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <a class="brand" href="../index.html">
+        <img class="brand__logo" src="../images/logo.svg" width="32" height="32" alt="">
+        <span class="brand__name">ننجحوا كاملين</span>
+      </a>
+      <p>مشروع طلابي مجاني لكل طلبة المغرب</p>
+      <p>© 2026</p>
+    </div>
+  </footer>
+</body>
+</html>

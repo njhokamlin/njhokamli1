@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="ننجحوا كاملين">
+  <title>ننجحوا كاملين</title>
+  <!-- حرف ن -->
+  <path fill="#3B5BFF" d="M451 27 L451 297 C451 420 370 485 255 485 C130 485 61 400 61 290 C61 248 71 215 88 190 L174 172 C154 205 145 240 145 275 C145 350 190 398 255 398 C330 398 360 355 360 297 L360 74 Z"/>
+  <!-- النقطة (دائرة) -->
+  <circle cx="251" cy="240" r="72" fill="#3B5BFF"/>
+  <!-- حرف ك داخل الدائرة -->
+  <g transform="translate(201 196)" fill="none" stroke="#FFFFFF" stroke-width="17" stroke-linejoin="round">
+    <path d="M82 4 L32 50"/>
+    <path d="M36 46 C62 40 96 44 96 64 C96 78 86 86 68 86 L10 86"/>
+  </g>
+</svg>
