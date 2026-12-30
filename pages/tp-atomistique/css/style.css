@@ -1,0 +1,43 @@
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:var(--font-size)/1.8 var(--font)}
+
+header,main{max-width:var(--page-width);margin:auto;padding:14px}
+h1{margin:.4em 0;line-height:1.4}
+h2{border-inline-start:6px solid var(--ac);padding-inline-start:10px;margin-top:2em}
+
+nav{position:sticky;top:0;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:8px;border-bottom:1px solid var(--line);z-index:2}
+
+nav a,button,select{white-space:nowrap;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:99px;padding:5px var(--radius);font:inherit;font-size:15px;text-decoration:none}
+button{background:var(--ac);color:var(--on-ac)}
+
+section{scroll-margin-top:60px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin:10px 0}
+summary{cursor:pointer;padding:10px 14px;font-weight:700}
+details[open]>summary{border-bottom:2px solid var(--ac)}
+details>div{padding:2px 14px 8px}
+
+:focus-visible{outline:3px solid var(--ac)}
+math{direction:ltr;unicode-bidi:isolate}
+math[display=block]{overflow-x:auto;max-width:100%}
+.w{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td{border:1px solid var(--line);padding:4px 8px;text-align:center}
+tr:first-child{font-weight:700}
+
+.bx{display:inline-flex;vertical-align:middle}
+.bx i{font-style:normal;border:1px solid;min-width:28px;text-align:center;line-height:28px;white-space:nowrap}
+
+.fr{text-align:left;border-left:4px solid var(--ac);padding-left:10px}
+.n{opacity:.75;font-size:15px}
+
+.pt{display:grid;grid-template-columns:repeat(18,1fr);gap:2px;min-width:520px}
+.pt b{border:1px solid;text-align:center;background:var(--ac);color:var(--on-ac)}
+
+canvas{width:100%;max-width:480px;display:block;margin:10px auto;background:var(--canvas);border-radius:14px;touch-action:none}
+svg{min-width:420px;width:100%}
+
+.q{border-top:1px solid var(--line)}
+.q button{background:var(--surface);color:var(--text);margin:3px;white-space:normal}
+.q button.g{background:var(--ac);color:var(--on-ac)}
+.q button.r{background:var(--err);color:#fff}

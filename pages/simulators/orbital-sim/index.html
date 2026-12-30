@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Orbital Lab — by نجحوا كاملين</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath fill='%239BE564' d='M451 27 L451 297 C451 420 370 485 255 485 C130 485 61 400 61 290 C61 248 71 215 88 190 L174 172 C154 205 145 240 145 275 C145 350 190 398 255 398 C330 398 360 355 360 297 L360 74 Z'/%3E%3Ccircle cx='251' cy='240' r='80' fill='%239BE564'/%3E%3Cg transform='translate(201 196)' fill='none' stroke='%230B0B0B' stroke-width='24' stroke-linejoin='round'%3E%3Cpath d='M82 6 L34 50'/%3E%3Cpath d='M38 46 C62 41 94 45 94 63 C94 76 85 84 68 84 L14 84'/%3E%3C/g%3E%3C/svg%3E">
+</head>
+<body data-theme="dark">
+
+<header id="top">
+  <div class="brand">
+    <svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true">
+      <defs><radialGradient id="g1" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ffb02e"/></radialGradient></defs>
+      <ellipse cx="24" cy="24" rx="20" ry="8" fill="none" stroke="#5aa2ff" stroke-width="1.6" transform="rotate(30 24 24)"/>
+      <ellipse cx="24" cy="24" rx="20" ry="8" fill="none" stroke="#ff7a4d" stroke-width="1.6" transform="rotate(-30 24 24)"/>
+      <ellipse cx="24" cy="24" rx="20" ry="8" fill="none" stroke="#4cd97b" stroke-width="1.6" transform="rotate(90 24 24)"/>
+      <circle cx="24" cy="24" r="4.2" fill="url(#g1)"/>
+    </svg>
+    <div><h1 data-i18n="appTitle">Orbital Lab</h1><p data-i18n="appSub"></p></div>
+  </div>
+  <div class="top-actions">
+    <select id="sel-lang" aria-label="Language">
+      <option value="fr">Français</option><option value="ar">العربية</option><option value="en">English</option>
+    </select>
+    <button id="btn-theme" class="icon" title="Theme">☾</button>
+    <button id="btn-help" class="icon" data-i18n-title="help">?</button>
+  </div>
+</header>
+
+<main id="app">
+
+  <!-- ========================= CONTROLS ========================= -->
+  <aside id="left" class="panel">
+
+    <details open>
+      <summary data-i18n="secOrbital"></summary>
+      <div class="sec">
+        <label class="lbl" data-i18n="quick"></label>
+        <div id="quick" class="chips"></div>
+
+        <div class="row3">
+          <div><label class="lbl" for="in-n">n</label>
+            <div class="stepper"><button data-step="n:-1">−</button><input id="in-n" type="number" min="1" max="7" value="1"><button data-step="n:1">+</button></div></div>
+          <div><label class="lbl" for="in-l">l</label>
+            <div class="stepper"><button data-step="l:-1">−</button><input id="in-l" type="number" min="0" max="6" value="0"><button data-step="l:1">+</button></div></div>
+          <div><label class="lbl" for="in-m">m</label>
+            <div class="stepper"><button data-step="m:-1">−</button><input id="in-m" type="number" min="0" max="0" value="0"><button data-step="m:1">+</button></div></div>
+        </div>
+        <div id="mbtns" class="chips small"></div>
+
+        <div class="row2">
+          <div><label class="lbl" for="in-Z" data-i18n="Z"></label>
+            <div class="stepper"><button data-step="Z:-1">−</button><input id="in-Z" type="number" min="1" max="118" value="1"><button data-step="Z:1">+</button></div></div>
+          <div><label class="lbl" for="in-mass" data-i18n="mass"></label>
+            <input id="in-mass" type="number" min="0" step="any" placeholder="∞" data-i18n-title="massHint" class="full"></div>
+        </div>
+        <div id="elChip" class="elchip"></div>
+
+        <label class="lbl" data-i18n="orbType"></label>
+        <div id="seg-type" class="seg"><button data-v="real" class="on" data-i18n="realOrb"></button><button data-v="complex" data-i18n="complexOrb"></button></div>
+
+        <label class="check"><input type="checkbox" id="cb-zeff"><span data-i18n="zeff"></span> <b id="zeff-val"></b></label>
+      </div>
+    </details>
+
+    <details>
+      <summary data-i18n="secMix"></summary>
+      <div class="sec">
+        <label class="lbl" for="sel-hyb" data-i18n="hybrid"></label>
+        <select id="sel-hyb" class="full">
+          <option value="none" data-i18n="none"></option>
+          <option value="sp_1">sp — (s + p_z)/√2</option><option value="sp_2">sp — (s − p_z)/√2</option>
+          <option value="sp2_1">sp² — #1</option><option value="sp2_2">sp² — #2</option><option value="sp2_3">sp² — #3</option>
+          <option value="sp3_1">sp³ — #1</option><option value="sp3_2">sp³ — #2</option><option value="sp3_3">sp³ — #3</option><option value="sp3_4">sp³ — #4</option>
+        </select>
+
+        <label class="check"><input type="checkbox" id="cb-second"><span data-i18n="second"></span></label>
+        <div id="second-opts" class="subbox hidden">
+          <div class="row4">
+            <div><label class="lbl">n</label><input id="in-n2" type="number" min="1" max="7" value="1" class="full"></div>
+            <div><label class="lbl">l</label><input id="in-l2" type="number" min="0" max="6" value="0" class="full"></div>
+            <div><label class="lbl">m</label><input id="in-m2" type="number" value="0" class="full"></div>
+            <div><label class="lbl">Z</label><input id="in-Z2" type="number" min="1" max="118" value="1" class="full"></div>
+          </div>
+          <label class="lbl"><span data-i18n="dist"></span>: <b id="v-dist">1.40</b></label>
+          <input id="rg-dist" type="range" min="0.2" max="6" step="0.05" value="1.4" class="full">
+          <div class="row2">
+            <div><label class="lbl" data-i18n="axis"></label>
+              <select id="sel-axis" class="full"><option value="z">z</option><option value="x">x</option><option value="y">y</option></select></div>
+            <div><label class="lbl" data-i18n="factor" data-i18n-title="factorHint"></label>
+              <select id="sel-factor" class="full"><option value="1">+1 (σ)</option><option value="-1">−1 (σ*)</option></select></div>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details open>
+      <summary data-i18n="secRender"></summary>
+      <div class="sec">
+        <label class="lbl" data-i18n="mode"></label>
+        <div id="seg-mode" class="seg three"><button data-v="points" data-i18n="mPoints"></button><button data-v="polygons" class="on" data-i18n="mPoly"></button><button data-v="raytraced" data-i18n="mRay"></button></div>
+
+        <div id="grp-iso">
+          <label class="lbl"><span data-i18n="thr"></span> <b id="v-thr"></b></label>
+          <input id="rg-thr" type="range" min="-8" max="0" step="0.02" value="-2" class="full">
+          <div class="muted" id="thr-read"></div>
+          <div class="chips small" id="prob-chips"><button data-p="0.5">50 %</button><button data-p="0.75">75 %</button><button data-p="0.9">90 %</button><button data-p="0.99">99 %</button></div>
+          <label class="lbl"><span data-i18n="shell"></span> <b id="v-shell">1.00</b></label>
+          <input id="rg-shell" type="range" min="0.1" max="1" step="0.01" value="1" class="full">
+          <div id="grp-vol"><label class="lbl"><span data-i18n="vol"></span> <b id="v-vol">3.0</b></label>
+          <input id="rg-vol" type="range" min="0" max="12" step="0.1" value="3" class="full"></div>
+          <label class="check"><input type="checkbox" id="cb-nodes"><span data-i18n="nodes"></span></label>
+        </div>
+
+        <div id="grp-pts" class="hidden">
+          <label class="lbl"><span data-i18n="nPts"></span> <b id="v-pts">120 000</b></label>
+          <input id="rg-pts" type="range" min="3000" max="600000" step="1000" value="120000" class="full">
+          <label class="lbl"><span data-i18n="ptSize"></span> <b id="v-psz">2.2</b></label>
+          <input id="rg-psz" type="range" min="0.6" max="8" step="0.1" value="2.2" class="full">
+          <label class="lbl"><span data-i18n="ptAlpha"></span> <b id="v-pal">0.28</b></label>
+          <input id="rg-pal" type="range" min="0.05" max="1" step="0.01" value="0.28" class="full">
+          <label class="check"><input type="checkbox" id="cb-anim"><span data-i18n="anim"></span></label>
+          <button id="btn-resample" class="btn" data-i18n="resample"></button>
+        </div>
+
+        <div class="row2">
+          <div><label class="lbl" data-i18n="res"></label>
+            <select id="sel-res" class="full"><option value="64">64³</option><option value=<option value="10" selected>4×</option>"96" selected>96³</option><option value="128">128³</option><option value="160">160³</option></select></div>
+            <!-- the quality options -->
+            <div><label class="lbl" data-i18n="quality"></label>
+            <select id="sel-q" class="full"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option> </select></div>
+        </div>
+        <label class="lbl" data-i18n="palette"></label>
+        <select id="sel-pal" class="full">
+          <option value="a">Bleu / Orange</option><option value="b">Cyan / Magenta</option><option value="c">Vert / Rouge</option><option value="d">Or / Violet</option>
+        </select>
+        <div class="checks">
+          <label class="check"><input type="checkbox" id="cb-axes" checked><span data-i18n="axes"></span></label>
+          <label class="check"><input type="checkbox" id="cb-ticks" checked><span data-i18n="ticks"></span></label>
+          <label class="check"><input type="checkbox" id="cb-nuc" checked><span data-i18n="nuclei"></span></label>
+        </div>
+      </div>
+    </details>
+
+    <details>
+      <summary data-i18n="secCut"></summary>
+      <div class="sec">
+        <label class="lbl" data-i18n="cutType"></label>
+        <select id="sel-cut" class="full">
+          <option value="0" data-i18n="cNone"></option><option value="1" data-i18n="cPlane"></option>
+          <option value="2" data-i18n="cCorner"></option><option value="3" data-i18n="cWedge"></option>
+        </select>
+        <label class="check"><input type="checkbox" id="cb-inv"><span data-i18n="invert"></span></label>
+        <label class="lbl" data-i18n="rot"></label>
+        <div class="tri">
+          <label>α <input id="rg-ca" type="range" min="-180" max="180" step="1" value="0"></label>
+          <label>β <input id="rg-cb" type="range" min="-180" max="180" step="1" value="0"></label>
+          <label>γ <input id="rg-cg" type="range" min="-180" max="180" step="1" value="0"></label>
+        </div>
+        <label class="lbl" data-i18n="loc"></label>
+        <div class="tri">
+          <label>x <input id="rg-cx" type="range" min="-1" max="1" step="0.01" value="0"></label>
+          <label>y <input id="rg-cy" type="range" min="-1" max="1" step="0.01" value="0"></label>
+          <label>z <input id="rg-cz" type="range" min="-1" max="1" step="0.01" value="0"></label>
+        </div>
+      </div>
+    </details>
+  </aside>
+
+  <!-- ========================= SCENE 3D ========================= -->
+  <section id="stage">
+    <div id="viewport">
+      <canvas id="gl"></canvas>
+      <canvas id="ov"></canvas>
+      <div id="hud">
+        <div id="hud-name"></div>
+        <div id="hud-sub"></div>
+      </div>
+      <div id="legend">
+        <span><i class="dot" id="lg-pos"></i><span data-i18n="legendPos"></span></span>
+        <span><i class="dot" id="lg-neg"></i><span data-i18n="legendNeg"></span></span>
+        <span id="lg-node"><i class="dot node"></i><span data-i18n="legendNode"></span></span>
+        <span id="lg-phase" class="hidden"><i class="dot phase"></i>arg Ψ</span>
+      </div>
+      <div id="toolbar">
+        <button id="tb-reset" class="icon" data-i18n-title="resetView">⟲</button>
+        <button id="tb-auto" class="icon" data-i18n-title="auto">⟳</button>
+        <button id="tb-shot" class="icon" data-i18n-title="shot">📷</button>
+        <button id="tb-full" class="icon" data-i18n-title="full">⛶</button>
+        <span class="sep"></span>
+        <button id="tb-vx" class="icon sm" title="x">x</button>
+        <button id="tb-vy" class="icon sm" title="y">y</button>
+        <button id="tb-vz" class="icon sm" title="z">z</button>
+      </div>
+      <div id="busy" class="overlay hidden"><div class="spin"></div><span data-i18n="computing"></span></div>
+      <div id="fatal" class="overlay hidden"></div>
+    </div>
+  </section>
+
+  <!-- ========================= ANALYSE ========================= -->
+  <aside id="right" class="panel">
+    <nav id="tabs">
+      <button data-tab="info" class="on" data-i18n="tabInfo"></button>
+      <button data-tab="radial" data-i18n="tabRadial"></button>
+      <button data-tab="slice" data-i18n="tabSlice"></button>
+      <button data-tab="atom" data-i18n="tabAtom"></button>
+      <button data-tab="tp" data-i18n="tabTP"></button>
+      <button data-tab="report" data-i18n="tabReport"></button>
+    </nav>
+
+    <div class="pane on" id="pane-info">
+      <div id="info"></div>
+    </div>
+
+    <div class="pane" id="pane-radial">
+      <canvas id="cv-radial" width="560" height="330"></canvas>
+      <p class="muted" data-i18n="rHint"></p>
+      <div id="radial-legend" class="muted"></div>
+    </div>
+
+    <div class="pane" id="pane-slice">
+      <div class="row2">
+        <div><label class="lbl" data-i18n="sPlane"></label>
+          <select id="sel-plane" class="full"><option value="xz">xz</option><option value="xy">xy</option><option value="yz">yz</option></select></div>
+        <div><label class="lbl"><span data-i18n="sPos"></span> <b id="v-slpos">0.00</b></label>
+          <input id="rg-slpos" type="range" min="-1" max="1" step="0.01" value="0" class="full"></div>
+      </div>
+      <canvas id="cv-slice" width="420" height="420"></canvas>
+      <div id="slice-read" class="muted">&nbsp;</div>
+      <p class="muted" data-i18n="sHint"></p>
+    </div>
+
+    <div class="pane" id="pane-atom"><div id="atom"></div></div>
+    <div class="pane" id="pane-tp"><div id="tp"></div></div>
+
+    <div class="pane" id="pane-report">
+      <p class="muted" data-i18n="repHint"></p>
+      <input id="in-student" type="text" class="full" data-i18n-ph="repName" placeholder="Nom / Groupe">
+      <div class="row2"><button id="btn-addshot" class="btn" data-i18n="repAdd"></button><button id="btn-export" class="btn primary" data-i18n="repExport"></button></div>
+      <div id="gallery"></div>
+    </div>
+  </aside>
+</main>
+
+<dialog id="dlg-help"><form method="dialog"><h3 data-i18n="help"></h3><p id="help-body"></p><button class="btn primary">OK</button></form></dialog>
+
+<script src="js/i18n.js"></script>
+<script src="js/physics.js"></script>
+<script src="js/chem.js"></script>
+<script src="js/renderer.js"></script>
+<script src="js/tp.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

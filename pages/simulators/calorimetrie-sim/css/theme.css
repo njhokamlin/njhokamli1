@@ -1,0 +1,81 @@
+/* ==========================================================================
+   theme.css  —  كل الألوان والمقاسات في مكان واحد
+   غيّر أي قيمة هنا فقط فيتغير المشروع كله (الواجهة + الرسوم + التقرير).
+   اللون الأزرق الأساسي: --accent
+   ========================================================================== */
+:root{
+  /* ---------- العلامة ---------- */
+  --accent:#3B5BFF;
+  --on-accent:#FFFFFF;
+
+  /* ---------- الأسطح (الوضع المظلم) ---------- */
+  --bg:#0B0F16;
+  --surface:#121925;
+  --surface-2:#1A2432;
+  --surface-3:#232F40;
+  --border:#2D3B4D;
+  --border-strong:#41536A;
+
+  /* ---------- النصوص ---------- */
+  --text:#F2F6FC;
+  --text-muted:#A9B6C8;
+
+  /* ---------- الحالات ---------- */
+  --ok:var(--accent);
+  --warn:#f5c451;
+  --danger:#ff6b6b;
+  --info:#62c4ff;
+
+  /* ---------- الحرارة (لون الماء) ---------- */
+  --cold:#4cc3ff;
+  --hot:#ff7a4d;
+
+  /* ---------- مشتقة تلقائياً من --accent ---------- */
+  --accent-soft:color-mix(in srgb,var(--accent) 13%,transparent);
+  --accent-line:color-mix(in srgb,var(--accent) 42%,transparent);
+  --accent-hover:color-mix(in srgb,var(--accent) 84%,black);
+  --glow:color-mix(in srgb,var(--accent) 22%,transparent);
+
+  /* ---------- الشكل والخط ---------- */
+  --radius:14px;
+  --radius-sm:9px;
+  --gap:16px;
+  --pad:18px;
+  --fs:16px;
+  --font:'IBM','IBM Plex Sans Arabic','IBM Plex Sans',system-ui,'Segoe UI',Tahoma,sans-serif;
+  --font-mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+  --shadow:0 10px 34px rgba(0,0,0,.38);
+
+  /* ---------- الرسوم البيانية على الشاشة ---------- */
+  --chart-bg:var(--surface);
+  --chart-grid:var(--border);
+  --chart-axis:var(--text-muted);
+  --chart-text:var(--text-muted);
+  --chart-point:var(--accent);
+  --chart-fit:var(--info);
+  --chart-err:var(--text-muted);
+  --chart-mark:var(--warn);
+  --chart-a:var(--hot);
+  --chart-b:var(--cold);
+
+  /* ---------- ورقة التقرير (فاتحة للطباعة) ---------- */
+  --paper:#ffffff;
+  --paper-text:#15191a;
+  --paper-muted:#5a666e;
+  --paper-line:#d5dce1;
+  --paper-soft:#f3f7f0;
+  --paper-accent:color-mix(in srgb,var(--accent) 52%,black);
+  --paper-accent-soft:color-mix(in srgb,var(--accent) 16%,white);
+  --paper-warn:#9a6a00;
+  --paper-danger:#b42318;
+  --paper-chart-bg:#ffffff;
+  --paper-chart-grid:#e1e6ea;
+  --paper-chart-axis:#5a666e;
+  --paper-chart-text:#3b4650;
+  --paper-chart-point:var(--paper-accent);
+  --paper-chart-fit:#1d5fb0;
+  --paper-chart-err:#6b7780;
+  --paper-chart-mark:#b07a00;
+  --paper-chart-a:#c2410c;
+  --paper-chart-b:#0e7490;
+}

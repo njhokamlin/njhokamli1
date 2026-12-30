@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="مقالات وأفكار تساعد طلبة الجامعات المغربية على التعلّم والنمو.">
+  <title>مقالات | ننجحوا كاملين</title>
+  <link rel="icon" href="../../images/logo-small.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/community.css">
+  <link rel="stylesheet" href="../../css/liquid-glass.css">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('theme');
+        var theme = stored === 'light' || stored === 'dark'
+          ? stored
+          : (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.dataset.theme = theme;
+      } catch (error) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    }());
+  </script>
+  <script src="../../js/main.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js" defer></script>
+  <script src="../../js/firebase-config.js" defer></script>
+  <script src="../../js/firebase-client.js" defer></script>
+  <script src="../../js/community-content.js" defer></script>
+  <script src="../../js/liquid-glass.js" defer></script>
+</head>
+<body data-community-section="articles">
+  <a class="skip-link" href="#content">تخطّى إلى المحتوى</a>
+  <header class="site-header" data-header>
+    <div class="container header__inner">
+      <a class="brand" href="../../index.html" aria-label="ننجحوا كاملين">
+        <img class="brand__logo" src="../../images/logo.svg" width="36" height="36" alt="">
+        <span class="brand__name">ننجحوا كاملين</span>
+      </a>
+      <nav class="site-nav" id="primary-menu" data-menu aria-label="التنقل الرئيسي">
+        <a href="../simulators/simulators.html">المحاكيات</a>
+        <a href="../../tools/index.html">الأدوات</a>
+        <a href="../resources/index.html">الموارد</a>
+        <a href="../quizzes/index.html">الاختبارات</a>
+        <a href="../../index.html#how">كيف يعمل؟</a>
+      </nav>
+      <div class="header__actions">
+        <button class="icon-button" type="button" data-theme-toggle aria-pressed="false" aria-label="تبديل المظهر">
+          <svg class="icon icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>
+          <svg class="icon icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"></path></svg>
+        </button>
+        <button class="menu-button" type="button" data-menu-toggle aria-expanded="false" aria-controls="primary-menu" aria-label="فتح القائمة">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="content">
+    <section class="community-hero">
+      <div class="container">
+        <div class="community-hero__copy">
+          <span class="eyebrow" data-community-eyebrow></span>
+          <h1 data-community-title></h1>
+          <p data-community-description></p>
+        </div>
+        <nav class="community-categories" data-community-categories aria-label="أقسام المجتمع"></nav>
+      </div>
+    </section>
+    <section class="container community-content" data-community-items aria-live="polite"></section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <a class="brand" href="../../index.html">
+        <img class="brand__logo" src="../../images/logo.svg" width="32" height="32" alt="">
+        <span class="brand__name">ننجحوا كاملين</span>
+      </a>
+      <p>مشروع طلابي مجاني لكل طلبة المغرب</p>
+      <p>© 2026</p>
+    </div>
+  </footer>
+</body>
+</html>

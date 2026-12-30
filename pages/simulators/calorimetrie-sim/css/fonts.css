@@ -1,0 +1,24 @@
+/* ==========================================================================
+   fonts.css — الخط (IBM)
+   ضع ملف الخط في مجلد المشروع باسم  ibm  بأحد الامتدادات:
+     ibm.woff2 | ibm.woff | ibm.ttf | ibm.otf
+   أو داخل المجلد  ibm/  بنفس الاسم (ibm/ibm.woff2 ...).
+   إذا كان الخط "متغيّراً" (variable) فسيدعم كل الأوزان تلقائياً.
+   لتغيير الاسم أو المسار عدّل أسطر src أدناه فقط.
+   ========================================================================== */
+@font-face{
+  font-family:'IBM';
+  font-style:normal;
+  font-weight:100 900;
+  font-display:swap;
+  src:
+    local('IBM Plex Sans Arabic'),
+    url('../ibm.woff2') format('woff2'),
+    url('../ibm.woff')  format('woff'),
+    url('../ibm.ttf')   format('truetype'),
+    url('../ibm.otf')   format('opentype'),
+    url('../ibm/ibm.woff2') format('woff2'),
+    url('../ibm/ibm.woff')  format('woff'),
+    url('../ibm/ibm.ttf')   format('truetype'),
+    url('../ibm/ibm.otf')   format('opentype');
+}

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <title>محاكي الذرة</title>
+  <!-- the site icon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath fill='%239BE564' d='M451 27 L451 297 C451 420 370 485 255 485 C130 485 61 400 61 290 C61 248 71 215 88 190 L174 172 C154 205 145 240 145 275 C145 350 190 398 255 398 C330 398 360 355 360 297 L360 74 Z'/%3E%3Ccircle cx='251' cy='240' r='80' fill='%239BE564'/%3E%3Cg transform='translate(201 196)' fill='none' stroke='%230B0B0B' stroke-width='24' stroke-linejoin='round'%3E%3Cpath d='M82 6 L34 50'/%3E%3Cpath d='M38 46 C62 41 94 45 94 63 C94 76 85 84 68 84 L14 84'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Main render surface (2D canvas, pooled particles, adaptive budget) -->
+  <canvas id="stage" aria-label="Atom visualisation"></canvas>
+
+  <!-- ============ TOP BAR ============ -->
+  <header class="topbar glass"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath fill='%239BE564' d='M451 27 L451 297 C451 420 370 485 255 485 C130 485 61 400 61 290 C61 248 71 215 88 190 L174 172 C154 205 145 240 145 275 C145 350 190 398 255 398 C330 398 360 355 360 297 L360 74 Z'/%3E%3Ccircle cx='251' cy='240' r='80' fill='%239BE564'/%3E%3Cg transform='translate(201 196)' fill='none' stroke='%230B0B0B' stroke-width='24' stroke-linejoin='round'%3E%3Cpath d='M82 6 L34 50'/%3E%3Cpath d='M38 46 C62 41 94 45 94 63 C94 76 85 84 68 84 L14 84'/%3E%3C/g%3E%3C/svg%3E">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">⚛</span>
+      <div>
+        <h1 data-i18n="app.title">محاكي الذرة</h1>
+        <p class="muted" data-i18n="app.subtitle">محاكي ذرة وجزيئات فرعية</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <select id="sel-lang" aria-label="Language"><option value="ar">العربية</option><option value="en">English</option></select>
+      <button id="btn-theme" class="btn icon" type="button" data-i18n-title="theme.toggle" title="Toggle theme">◐</button>
+    </div>
+  </header>
+
+  <!-- ============ CONTROLS PANEL ============ -->
+  <aside id="panel-controls" class="panel glass is-open" data-panel="controls">
+
+    <section class="card">
+      <h2 data-i18n="sec.element">Element &amp; particles</h2>
+      <div class="search-row">
+        <input id="el-search" type="text" data-i18n-ph="el.search.ph" placeholder="Symbol, name or Z…" autocomplete="off" spellcheck="false">
+        <button id="btn-search" class="btn icon" type="button" aria-label="Go">↵</button>
+      </div>
+
+      <div class="field">
+        <label for="rng-z"><span data-i18n="lbl.protons">Protons (Z)</span><output id="out-z"></output></label>
+        <input id="rng-z" type="range" min="0" max="220" step="1" value="6">
+      </div>
+      <div class="field">
+        <label for="rng-n"><span data-i18n="lbl.neutrons">Neutrons (N)</span><output id="out-n"></output></label>
+        <input id="rng-n" type="range" min="0" max="400" step="1" value="6">
+      </div>
+      <div class="field">
+        <label for="rng-e"><span data-i18n="lbl.electrons">Electrons (e⁻)</span><output id="out-e"></output></label>
+        <input id="rng-e" type="range" min="0" max="240" step="1" value="6">
+      </div>
+      <div class="field">
+        <label for="rng-s"><span data-i18n="lbl.scale">Global scale</span><output id="out-s"></output></label>
+        <input id="rng-s" type="range" min="0.3" max="3" step="0.01" value="1">
+      </div>
+
+      <div class="btn-row">
+        <button id="btn-neutral" class="btn" type="button" data-i18n="btn.neutral">Neutral atom</button>
+        <button id="btn-stable" class="btn" type="button" data-i18n="btn.stable">Most stable isotope</button>
+        <button id="btn-reset" class="btn" type="button" data-i18n="btn.reset">Reset</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="sec.particles">Drag particles</h2>
+      <div class="particle-palette" aria-label="Subatomic particle palette">
+        <button class="particle-token proton" type="button" draggable="true" data-particle="proton"><span aria-hidden="true">p⁺</span><small data-i18n="particle.proton">Proton</small></button>
+        <button class="particle-token neutron" type="button" draggable="true" data-particle="neutron"><span aria-hidden="true">n⁰</span><small data-i18n="particle.neutron">Neutron</small></button>
+        <button class="particle-token electron" type="button" draggable="true" data-particle="electron"><span aria-hidden="true">e⁻</span><small data-i18n="particle.electron">Electron</small></button>
+      </div>
+      <p class="muted small" data-i18n="particle.help">Drag a particle onto the atom</p>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="sec.mode">View mode</h2>
+      <div class="seg" role="group">
+        <button id="view-atom" class="btn is-active" type="button" aria-pressed="true" data-i18n="view.atom">Atom</button>
+        <button id="view-lab" class="btn" type="button" aria-pressed="false" data-i18n="view.lab">Atomic orbitals</button>
+      </div>
+      <div id="lab-box" hidden>
+        <div class="seg orbital-options" role="group" aria-label="Orbital scope">
+          <button id="orbit-selected" class="btn is-active" type="button" aria-pressed="true" data-i18n="orb.selected">One orbital</button>
+          <button id="orbit-all" class="btn" type="button" aria-pressed="false" data-i18n="orb.all">All orbitals</button>
+        </div>
+        <div class="seg orbital-options" role="group" aria-label="Orbital style">
+          <button id="render-shape" class="btn is-active" type="button" aria-pressed="true" data-i18n="orb.shape">Full shapes</button>
+          <button id="render-cloud" class="btn" type="button" aria-pressed="false" data-i18n="orb.cloud">Probability dots</button>
+        </div>
+        <div class="field">
+          <label for="atom-orbital"><span data-i18n="lab.atom">Atom orbital</span></label>
+          <select id="atom-orbital"></select>
+        </div>
+        <div class="field">
+          <label for="lab-n"><span data-i18n="lab.n">Principal n</span><output id="out-ln"></output></label>
+          <input id="lab-n" type="range" min="1" max="7" step="1" value="3">
+        </div>
+        <div class="field">
+          <label for="lab-l"><span data-i18n="lab.l">Angular l</span><output id="out-ll"></output></label>
+          <input id="lab-l" type="range" min="0" max="2" step="1" value="1">
+        </div>
+        <div class="field">
+          <label for="lab-m"><span data-i18n="lab.m">Magnetic mₗ</span><output id="out-lm"></output></label>
+          <input id="lab-m" type="range" min="-1" max="1" step="1" value="0">
+        </div>
+        <p id="lab-info" class="muted mono"></p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="sec.display">Display</h2>
+      <label class="toggle"><input type="checkbox" id="opt-rotate" checked><span data-i18n="opt.rotate">Auto-rotate</span></label>
+      <label class="toggle"><input type="checkbox" id="opt-nucleus" checked><span data-i18n="opt.nucleus">Nucleus</span></label>
+      <label class="toggle"><input type="checkbox" id="opt-clouds" checked><span data-i18n="opt.clouds">Electron clouds</span></label>
+      <label class="toggle"><input type="checkbox" id="opt-nodes" checked><span data-i18n="opt.nodes">Node guides</span></label>
+      <label class="toggle"><input type="checkbox" id="opt-neutral" checked><span data-i18n="opt.neutral">Keep atom neutral after decay</span></label>
+      <label class="toggle"><input type="checkbox" id="opt-hud"><span data-i18n="opt.hud">Performance HUD</span></label>
+      <div class="field row">
+        <label for="sel-quality" data-i18n="opt.quality">Quality</label>
+        <select id="sel-quality">
+          <option value="auto" data-i18n="q.auto">Auto</option>
+          <option value="low" data-i18n="q.low">Low</option>
+          <option value="medium" data-i18n="q.med">Medium</option>
+          <option value="high" data-i18n="q.high">High</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="sec.presets">Presets</h2>
+      <div class="chips presets">
+        <button class="chip" data-z="1"   data-n="0"   type="button">H-1</button>
+        <button class="chip" data-z="2"   data-n="2"   type="button">He-4</button>
+        <button class="chip" data-z="6"   data-n="6"   type="button">C-12</button>
+        <button class="chip" data-z="26"  data-n="30"  type="button">Fe-56</button>
+        <button class="chip" data-z="82"  data-n="126" type="button">Pb-208</button>
+        <button class="chip" data-z="92"  data-n="146" type="button">U-238</button>
+        <button class="chip" data-z="118" data-n="176" type="button">Og-294</button>
+        <button class="chip" data-z="114" data-n="184" type="button">114/184</button>
+        <button class="chip" data-z="120" data-n="184" type="button">120/184</button>
+        <button class="chip" data-z="168" data-n="260" type="button">Z=168</button>
+      </div>
+    </section>
+  </aside>
+
+  <!-- ============ INFO / NUCLEUS PANEL ============ -->
+  <aside id="panel-info" class="panel glass" data-panel="info">
+
+    <section class="card element-card">
+      <div id="el-sym" class="el-symbol">C</div>
+      <div class="el-meta">
+        <div id="el-name" class="el-name"></div>
+        <div id="el-zan" class="muted mono"></div>
+        <div id="el-chips" class="chips"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="sec.nucleus">Nucleus &amp; stability</h2>
+      <div class="meter"><i id="meter-fill"></i></div>
+      <dl class="stats">
+        <dt data-i18n="stat.status">Status</dt><dd id="st-status" data-state="ok"></dd>
+        <dt data-i18n="stat.ba">Binding energy / nucleon</dt><dd id="st-ba" class="mono"></dd>
+        <dt data-i18n="stat.nz">N/Z ratio</dt><dd id="st-nz" class="mono"></dd>
+        <dt data-i18n="stat.zs">Valley Z for this A</dt><dd id="st-zs" class="mono"></dd>
+        <dt data-i18n="stat.mode">Dominant decay</dt><dd id="st-mode"></dd>
+        <dt data-i18n="stat.t">Half-life (est.)</dt><dd id="st-t" class="mono"></dd>
+        <dt data-i18n="stat.charge">Charge</dt><dd id="st-charge" class="mono"></dd>
+      </dl>
+      <div class="btn-row">
+        <button id="btn-decay"   class="btn primary" type="button" data-i18n="btn.decay">Trigger decay</button>
+        <button id="btn-chain"   class="btn" type="button" data-i18n="btn.chain">Run decay chain</button>
+        <button id="btn-excite"  class="btn" type="button" data-i18n="btn.excite">Excite (γ)</button>
+        <button id="btn-restore" class="btn" type="button" data-i18n="btn.restore">Restore isotope</button>
+      </div>
+      <h3 data-i18n="sec.log">Decay log</h3>
+      <ol id="decay-log" class="log"></ol>
+      <p class="muted small" data-i18n="info.note">Approximate liquid-drop + shell model; educational only.</p>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="sec.config">Electron configuration</h2>
+      <h3 data-i18n="cfg.short">Shorthand</h3>
+      <div id="cfg-short" class="cfg mono"></div>
+      <h3 data-i18n="cfg.full">Full</h3>
+      <div id="cfg-full" class="cfg mono"></div>
+      <h3 data-i18n="cfg.boxes">Orbital occupancy</h3>
+      <div id="cfg-boxes" class="boxes mono"></div>
+    </section>
+  </aside>
+
+  <div id="hud" class="hud glass mono" hidden></div>
+  <div id="toast" class="toast glass" role="status" aria-live="polite"></div>
+
+  <!-- Mobile tab bar -->
+  <nav class="tabbar glass">
+    <button type="button" data-tab="controls" class="is-active" data-i18n="tab.controls">Controls</button>
+    <button type="button" data-tab="info" data-i18n="tab.info">Info</button>
+    <button type="button" data-tab="view" data-i18n="tab.view">View</button>
+  </nav>
+
+  <script src="script.js"></script>
+</body>
+</html>

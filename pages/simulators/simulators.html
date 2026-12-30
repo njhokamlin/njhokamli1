@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="محاكيات علمية تفاعلية لطلبة الجامعات المغربية.">
+  <title>المحاكيات | ننجحوا كاملين</title>
+  <link rel="icon" href="../../images/logo-small.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('theme');
+        var theme = stored === 'light' || stored === 'dark'
+          ? stored
+          : (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.dataset.theme = theme;
+      } catch (error) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    }());
+  </script>
+  <script src="../../js/main.js" defer></script>
+  <style>
+    .page-header {
+      border-bottom: 1px solid var(--line);
+      padding: 48px 0 40px;
+    }
+
+    .page-header__back {
+      color: var(--text-dim);
+      display: inline-flex;
+      margin-bottom: 28px;
+      transition: color .2s ease;
+    }
+
+    .page-header__back:hover,
+    .page-header__back:focus-visible {
+      color: var(--accent-text);
+    }
+
+    .page-header__eyebrow {
+      margin-bottom: 10px;
+    }
+
+    .page-header h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      line-height: 1.2;
+      margin: 0 0 12px;
+    }
+
+    .page-header p {
+      color: var(--text-dim);
+      margin: 0;
+      max-width: 620px;
+    }
+
+    .catalog-section {
+      padding: 32px 0 72px;
+    }
+
+    .simulators-container {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    }
+
+    .simulator-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      min-height: 350px;
+      overflow: hidden;
+      transition: border-color .22s ease, box-shadow .22s ease, transform .22s ease;
+    }
+
+    .simulator-card:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow);
+      transform: translateY(-4px);
+    }
+
+    .simulator-card__preview {
+      align-items: center;
+      background:
+        radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 48%),
+        var(--surface-2);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      height: 150px;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .simulator-card__icon {
+      align-items: center;
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+      border-radius: 50%;
+      color: var(--accent-text);
+      display: flex;
+      font-size: 3rem;
+      height: 96px;
+      justify-content: center;
+      width: 96px;
+    }
+
+    .simulator-card__body {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      padding: 20px 24px 24px;
+    }
+
+    .simulator-card__subject {
+      color: var(--accent-text);
+      font-size: .85rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .simulator-card h2 {
+      font-size: 1.35rem;
+      line-height: 1.4;
+      margin: 0 0 10px;
+    }
+
+    .simulator-card p {
+      color: var(--text-dim);
+      margin: 0;
+    }
+
+    .simulator-button {
+      align-items: center;
+      background: var(--accent);
+      border-radius: 8px;
+      color: var(--on-accent);
+      display: inline-flex;
+      font-weight: 600;
+      justify-content: center;
+      margin-top: auto;
+      padding: 10px 16px;
+      transition: filter .2s ease;
+    }
+
+    .simulator-button:hover,
+    .simulator-button:focus-visible {
+      filter: brightness(.9);
+    }
+
+    .empty-state {
+      color: var(--text-dim);
+      grid-column: 1 / -1;
+      text-align: center;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--line);
+    }
+
+    @media (max-width: 639px) {
+      .simulators-container {
+        grid-template-columns: 1fr;
+      }
+
+      .page-header {
+        padding-top: 32px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" data-header>
+    <div class="container header__inner">
+      <a class="brand" href="../../index.html" aria-label="ننجحوا كاملين">
+        <img class="brand__logo" src="../../images/logo.svg" width="36" height="36" alt="">
+        <span class="brand__name">ننجحوا كاملين</span>
+      </a>
+      <nav class="site-nav" id="primary-menu" data-menu aria-label="التنقل الرئيسي">
+        <a href="./simulators.html" aria-current="true">المحاكيات</a>
+        <a href="../../tools/index.html">الأدوات</a>
+        <a href="../resources/index.html">الموارد</a>
+        <a href="../quizzes/index.html">الاختبارات</a>
+        <a href="../../index.html#how">كيف يعمل؟</a>
+      </nav>
+      <div class="header__actions">
+        <button class="icon-button" type="button" data-theme-toggle aria-pressed="false" aria-label="تبديل المظهر">
+          <svg class="icon icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>
+          <svg class="icon icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"></path></svg>
+          <span class="sr-only">تبديل المظهر</span>
+        </button>
+        <button class="menu-button" type="button" data-menu-toggle aria-expanded="false" aria-controls="primary-menu" aria-label="فتح القائمة">
+          <span></span><span></span><span></span>
+          <span class="sr-only">فتح القائمة</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <header class="page-header">
+      <a class="page-header__back" href="../../index.html">← العودة إلى الرئيسية</a>
+      <span class="eyebrow page-header__eyebrow">01 / المحاكيات العلمية</span>
+      <h1>المحاكيات <span class="text-accent">العلمية</span></h1>
+      <p>جرّب، غيّر القيم، ولاحظ النتائج مباشرة. اختر محاكيًا لتبدأ.</p>
+    </header>
+
+    <section class="catalog-section" aria-label="المحاكيات المتاحة">
+      <div class="simulators-container">
+        <!-- GENERATED_SIMULATOR_CARDS_START -->
+        <article class="simulator-card">
+          <div class="simulator-card__preview" aria-hidden="true">
+            <span class="simulator-card__icon">⚛</span>
+          </div>
+          <div class="simulator-card__body">
+            <span class="simulator-card__subject">الفيزياء والكيمياء</span>
+            <h2>محاكي الذرة</h2>
+            <p>استكشف البروتونات والنيوترونات والإلكترونات والمدارات الذرية بطريقة تفاعلية.</p>
+            <a class="simulator-button" href="./atomic/index.html">ابدأ المحاكي <span aria-hidden="true">←</span></a>
+          </div>
+        </article>
+        <article class="simulator-card">
+          <div class="simulator-card__preview" aria-hidden="true">
+            <span class="simulator-card__icon">◉</span>
+          </div>
+          <div class="simulator-card__body">
+            <span class="simulator-card__subject">الكيمياء</span>
+            <h2>مختبر المدارات الذرية</h2>
+            <p>شاهد أشكال المدارات الذرية والتهجين وتوزيعات الاحتمال في الفضاء.</p>
+            <a class="simulator-button" href="./orbital-sim/index.html">ابدأ المحاكي <span aria-hidden="true">←</span></a>
+          </div>
+        </article>
+        <article class="simulator-card">
+          <div class="simulator-card__preview" aria-hidden="true">
+            <span class="simulator-card__icon">ΔH</span>
+          </div>
+          <div class="simulator-card__body">
+            <span class="simulator-card__subject">الكيمياء الحرارية</span>
+            <h2>محاكي الكيمياء الحرارية</h2>
+            <p>أنجز تجارب حرارية افتراضية، وراقب تغيرات الطاقة ونتائج الحسابات.</p>
+            <a class="simulator-button" href="./thermo-tp/index.html">ابدأ المحاكي <span aria-hidden="true">←</span></a>
+          </div>
+        </article>
+        <article class="simulator-card">
+          <div class="simulator-card__preview" aria-hidden="true">
+            <span class="simulator-card__icon">⚗</span>
+          </div>
+          <div class="simulator-card__body">
+            <span class="simulator-card__subject">الكيمياء الحرارية</span>
+            <h2>محاكي المعايرة الحرارية</h2>
+            <p>استعمل تقنية المعايرة الحرارية، وابحث عن السعة الحرارية والحرارة الناتجة.</p>
+            <a class="simulator-button" href="./calorimetrie-sim/index.html">ابدأ المحاكي <span aria-hidden="true">←</span></a>
+          </div>
+        </article>
+        <article class="simulator-card">
+          <div class="simulator-card__preview" aria-hidden="true">
+            <span class="simulator-card__icon">↕</span>
+          </div>
+          <div class="simulator-card__body">
+            <span class="simulator-card__subject">الفيزياء</span>
+            <h2>محاكي دراسة النوابض</h2>
+            <p>جرّب النابض فرديًا أو مركّبًا على التوالي والتوازي، وقارن القياسات النظريّة والتجريبيّة.</p>
+            <a class="simulator-button" href="./tp-mp/index.html">ابدأ المحاكي <span aria-hidden="true">←</span></a>
+          </div>
+        </article>
+        <article class="simulator-card">
+          <div class="simulator-card__preview" aria-hidden="true">
+            <span class="simulator-card__icon">∑</span>
+          </div>
+          <div class="simulator-card__body">
+            <span class="simulator-card__subject">الفيزياء</span>
+            <h2>مختبر ميكانيكا النقطة</h2>
+            <p>نفّذ تجارب الميكانيكا، واحسب النتائج، وأنشئ تقاريرك العلمية.</p>
+            <a class="simulator-button" href="./tp-meca-all/index.html">ابدأ المحاكي <span aria-hidden="true">←</span></a>
+          </div>
+        </article>
+        <!-- GENERATED_SIMULATOR_CARDS_END -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <a class="brand" href="../../index.html">
+        <img class="brand__logo" src="../../images/logo.svg" width="32" height="32" alt="">
+        <span class="brand__name">ننجحوا كاملين</span>
+      </a>
+      <p>مشروع طلابي مجاني لكل طلبة المغرب</p>
+      <p>© 2026</p>
+    </div>
+  </footer>
+
+</body>
+</html>

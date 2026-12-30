@@ -1,0 +1,356 @@
+{
+  "id": "english-level",
+  "title": "English Level Test",
+  "description": "اختبر مستواك في اللغة الإنجليزية.",
+  "scoring": {
+    "supportedLengths": [20, 30],
+    "formula": "weighted_accuracy_percentage = (earned_weight / total_answered_weight) * 100",
+    "rules": {
+      "20_questions": [
+        { "level": "A1", "minAccuracy": 0, "maxAccuracy": 29.9 },
+        { "level": "A2", "minAccuracy": 30, "maxAccuracy": 48.9 },
+        { "level": "B1", "minAccuracy": 49, "maxAccuracy": 66.9 },
+        { "level": "B2", "minAccuracy": 67, "maxAccuracy": 83.9 },
+        { "level": "C1", "minAccuracy": 84, "maxAccuracy": 100 }
+      ],
+      "30_questions": [
+        { "level": "A1", "minAccuracy": 0, "maxAccuracy": 27.9 },
+        { "level": "A2", "minAccuracy": 28, "maxAccuracy": 45.9 },
+        { "level": "B1", "minAccuracy": 46, "maxAccuracy": 63.9 },
+        { "level": "B2", "minAccuracy": 64, "maxAccuracy": 78.9 },
+        { "level": "C1", "minAccuracy": 79, "maxAccuracy": 91.9 },
+        { "level": "C2", "minAccuracy": 92, "maxAccuracy": 100, "requiresAnsweredCount": 30 }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": 1,
+      "level": "A1",
+      "difficulty": 1.0,
+      "weight": 1.0,
+      "type": "fill_in_the_blank",
+      "question": "My brother ___ a doctor in a local hospital.",
+      "options": ["am", "is", "are", "be"],
+      "correctAnswer": "is"
+    },
+    {
+      "id": 2,
+      "level": "A1",
+      "difficulty": 1.2,
+      "weight": 1.1,
+      "type": "direct_response",
+      "question": "A: 'Nice to meet you!' — B: '___'",
+      "options": ["Nice to meet you too.", "I am fine, goodbye.", "Yes, please.", "See you yesterday."],
+      "correctAnswer": "Nice to meet you too."
+    },
+    {
+      "id": 3,
+      "level": "A1",
+      "difficulty": 1.4,
+      "weight": 1.2,
+      "type": "fill_in_the_blank",
+      "question": "We usually have dinner ___ 7:30 p.m.",
+      "options": ["in", "on", "at", "to"],
+      "correctAnswer": "at"
+    },
+    {
+      "id": 4,
+      "level": "A2",
+      "difficulty": 1.7,
+      "weight": 1.3,
+      "type": "fill_in_the_blank",
+      "question": "She ___ to London twice last year.",
+      "options": ["goes", "has gone", "went", "was go"],
+      "correctAnswer": "went"
+    },
+    {
+      "id": 5,
+      "level": "A2",
+      "difficulty": 1.8,
+      "weight": 1.3,
+      "type": "vocabulary_context",
+      "question": "It's raining heavily outside, so don't forget to take your ___.",
+      "options": ["umbrella", "pillow", "spoon", "blanket"],
+      "correctAnswer": "umbrella"
+    },
+    {
+      "id": 6,
+      "level": "A2",
+      "difficulty": 2.0,
+      "weight": 1.4,
+      "type": "fill_in_the_blank",
+      "question": "This suitcase is ___ than the one I used last summer.",
+      "options": ["heavy", "heavier", "heaviest", "more heavy"],
+      "correctAnswer": "heavier"
+    },
+    {
+      "id": 7,
+      "level": "A2",
+      "difficulty": 2.1,
+      "weight": 1.4,
+      "type": "direct_response",
+      "question": "A: 'Could you pass me the salt, please?' — B: '___'",
+      "options": ["Here you are.", "You are welcome.", "I don't mind.", "Never mind."],
+      "correctAnswer": "Here you are."
+    },
+    {
+      "id": 8,
+      "level": "B1",
+      "difficulty": 2.4,
+      "weight": 1.6,
+      "type": "fill_in_the_blank",
+      "question": "I've been working at this company ___ five years.",
+      "options": ["since", "during", "for", "from"],
+      "correctAnswer": "for"
+    },
+    {
+      "id": 9,
+      "level": "B1",
+      "difficulty": 2.6,
+      "weight": 1.7,
+      "type": "fill_in_the_blank",
+      "question": "If it ___ tomorrow, we will cancel the picnic.",
+      "options": ["rains", "will rain", "rained", "is raining to"],
+      "correctAnswer": "rains"
+    },
+    {
+      "id": 10,
+      "level": "B1",
+      "difficulty": 2.8,
+      "weight": 1.8,
+      "type": "reading_comprehension",
+      "question": "'Due to maintenance work, the elevator is temporarily out of order.' What does this notice mean?",
+      "options": [
+        "The elevator is broken permanently.",
+        "You cannot use the elevator right now.",
+        "Only staff can use the elevator today.",
+        "The elevator has just been repaired."
+      ],
+      "correctAnswer": "You cannot use the elevator right now."
+    },
+    {
+      "id": 11,
+      "level": "B1",
+      "difficulty": 2.9,
+      "weight": 1.8,
+      "type": "vocabulary_context",
+      "question": "We need to ___ a decision before Friday so the team can start.",
+      "options": ["do", "make", "take", "build"],
+      "correctAnswer": "make"
+    },
+    {
+      "id": 12,
+      "level": "B2",
+      "difficulty": 3.2,
+      "weight": 2.0,
+      "type": "fill_in_the_blank",
+      "question": "By the time we arrived at the station, the train ___.",
+      "options": ["already left", "has already left", "had already left", "was already leaving"],
+      "correctAnswer": "had already left"
+    },
+    {
+      "id": 13,
+      "level": "B2",
+      "difficulty": 3.4,
+      "weight": 2.1,
+      "type": "fill_in_the_blank",
+      "question": "She denied ___ the confidential document with anyone outside the office.",
+      "options": ["to share", "sharing", "share", "having share"],
+      "correctAnswer": "sharing"
+    },
+    {
+      "id": 14,
+      "level": "B2",
+      "difficulty": 3.6,
+      "weight": 2.2,
+      "type": "vocabulary_context",
+      "question": "Although the project faced several setbacks, the team managed to ___ on schedule.",
+      "options": ["pull it off", "put it off", "turn it down", "give it away"],
+      "correctAnswer": "pull it off"
+    },
+    {
+      "id": 15,
+      "level": "B2",
+      "difficulty": 3.7,
+      "weight": 2.2,
+      "type": "direct_response",
+      "question": "Which sentence sounds most natural in a polite business email?",
+      "options": [
+        "Send me the report today.",
+        "I would appreciate it if you could send the report by 5 p.m.",
+        "You must give me the report now.",
+        "Why haven't you sent the report yet?"
+      ],
+      "correctAnswer": "I would appreciate it if you could send the report by 5 p.m."
+    },
+    {
+      "id": 16,
+      "level": "B2",
+      "difficulty": 3.9,
+      "weight": 2.3,
+      "type": "fill_in_the_blank",
+      "question": "If I ___ about the traffic jam earlier, I would have taken the subway.",
+      "options": ["knew", "had known", "would know", "have known"],
+      "correctAnswer": "had known"
+    },
+    {
+      "id": 17,
+      "level": "C1",
+      "difficulty": 4.3,
+      "weight": 2.6,
+      "type": "fill_in_the_blank",
+      "question": "Not only ___ the deadline, but she also exceeded all client expectations.",
+      "options": ["she met", "did she meet", "she did meet", "had she met"],
+      "correctAnswer": "did she meet"
+    },
+    {
+      "id": 18,
+      "level": "C1",
+      "difficulty": 4.5,
+      "weight": 2.7,
+      "type": "vocabulary_context",
+      "question": "The CEO's speech was deliberately ___, leaving investors unsure about the merger.",
+      "options": ["ambiguous", "transparent", "lucid", "explicit"],
+      "correctAnswer": "ambiguous"
+    },
+    {
+      "id": 19,
+      "level": "C1",
+      "difficulty": 4.7,
+      "weight": 2.8,
+      "type": "reading_comprehension",
+      "question": "'While the new policy curbs short-term costs, it risks stifling innovation in the long run.' The author suggests the policy is:",
+      "options": [
+        "Completely ineffective at saving money.",
+        "Beneficial now but potentially harmful later.",
+        "Designed primarily to boost creativity.",
+        "Likely to fail immediately."
+      ],
+      "correctAnswer": "Beneficial now but potentially harmful later."
+    },
+    {
+      "id": 20,
+      "level": "C1",
+      "difficulty": 4.9,
+      "weight": 2.9,
+      "type": "fill_in_the_blank",
+      "question": "It is essential that every applicant ___ all required documents prior to the interview.",
+      "options": ["submits", "submit", "submitted", "will submit"],
+      "correctAnswer": "submit"
+    },
+    {
+      "id": 21,
+      "level": "A2",
+      "difficulty": 2.2,
+      "weight": 1.5,
+      "type": "fill_in_the_blank",
+      "question": "There aren't ___ chairs in the meeting room for everyone.",
+      "options": ["much", "enough", "a little", "too"],
+      "correctAnswer": "enough"
+    },
+    {
+      "id": 22,
+      "level": "B1",
+      "difficulty": 2.7,
+      "weight": 1.7,
+      "type": "fill_in_the_blank",
+      "question": "The new bridge ___ next month by the city mayor.",
+      "options": ["will open", "will be opened", "is opening to", "has opened"],
+      "correctAnswer": "will be opened"
+    },
+    {
+      "id": 23,
+      "level": "B1",
+      "difficulty": 3.0,
+      "weight": 1.9,
+      "type": "vocabulary_context",
+      "question": "Could you keep an ___ on my luggage while I buy a ticket?",
+      "options": ["ear", "eye", "hand", "arm"],
+      "correctAnswer": "eye"
+    },
+    {
+      "id": 24,
+      "level": "B2",
+      "difficulty": 3.5,
+      "weight": 2.1,
+      "type": "fill_in_the_blank",
+      "question": "I'm not used to ___ up so early on weekends.",
+      "options": ["wake", "waking", "woke", "have woken"],
+      "correctAnswer": "waking"
+    },
+    {
+      "id": 25,
+      "level": "B2",
+      "difficulty": 3.8,
+      "weight": 2.3,
+      "type": "reading_comprehension",
+      "question": "'Had the weather been slightly milder, the expedition would have reached the summit.' Did they reach the summit?",
+      "options": [
+        "Yes, despite bad weather.",
+        "No, because the weather was too harsh.",
+        "Yes, because the weather improved.",
+        "It is impossible to tell from the sentence."
+      ],
+      "correctAnswer": "No, because the weather was too harsh."
+    },
+    {
+      "id": 26,
+      "level": "C1",
+      "difficulty": 4.4,
+      "weight": 2.6,
+      "type": "vocabulary_context",
+      "question": "Her argument was so ___ that even her fiercest critics had to concede she was right.",
+      "options": ["compelling", "flimsy", "redundant", "arbitrary"],
+      "correctAnswer": "compelling"
+    },
+    {
+      "id": 27,
+      "level": "C1",
+      "difficulty": 4.8,
+      "weight": 2.9,
+      "type": "fill_in_the_blank",
+      "question": "___ the heavy criticism, the committee pressed ahead with the reform.",
+      "options": ["Notwithstanding", "Whereas", "Albeit", "Henceforth"],
+      "correctAnswer": "Notwithstanding"
+    },
+    {
+      "id": 28,
+      "level": "C2",
+      "difficulty": 5.4,
+      "weight": 3.3,
+      "type": "vocabulary_context",
+      "question": "After years of diplomatic tension, the two nations finally achieved a fragile ___.",
+      "options": ["rapprochement", "repercussion", "relinquishment", "reciprocity"],
+      "correctAnswer": "rapprochement"
+    },
+    {
+      "id": 29,
+      "level": "C2",
+      "difficulty": 5.7,
+      "weight": 3.5,
+      "type": "fill_in_the_blank",
+      "question": "Scarcely ___ the announcement when the company's stock began to plummet.",
+      "options": ["had the board issued", "the board had issued", "did the board issued", "the board issued"],
+      "correctAnswer": "had the board issued"
+    },
+    {
+      "id": 30,
+      "level": "C2",
+      "difficulty": 6.0,
+      "weight": 3.8,
+      "type": "reading_comprehension",
+      "question": "'His praise was so faint as to be damning.' What does this imply about his opinion?",
+      "options": [
+        "He admired the work wholeheartedly.",
+        "His minimal praise actually signaled disapproval.",
+        "He was too shy to express his excitement.",
+        "He misunderstood the quality of the work."
+      ],
+      "correctAnswer": "His minimal praise actually signaled disapproval."
+    }
+  ]
+  
+}
+
+

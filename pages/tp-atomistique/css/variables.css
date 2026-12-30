@@ -1,0 +1,20 @@
+@font-face {
+  font-family: Tajawal;
+  src: url("../../../fonts/Tajawal-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg: #f6f7f2;  --surface: #fff;  --text: #10120d;  --line: #d9ddd0;
+  --ac: #a3e635;  --on-ac: #10120d;  --err: #dc2626;  --canvas: #0c0d0b;
+  --chart-1: #65a30d;  --chart-2: #a855f7;
+  --font: Tajawal, system-ui, "Segoe UI", Tahoma, sans-serif;
+  --font-size: 17px;  --radius: 12px;  --page-width: 780px;
+  color-scheme: light;
+}
+[data-t="dark"] {
+  --bg: #0c0d0b;  --surface: #161813;  --text: #f1f3ea;  --line: #2d3127;
+  color-scheme: dark;
+}

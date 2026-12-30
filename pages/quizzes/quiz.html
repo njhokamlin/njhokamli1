@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="صفحة الاختبار التفاعلي.">
+  <title>الاختبار | ننجحوا كاملين</title>
+  <link rel="icon" href="../../images/logo-small.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../resources/style.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../../css/liquid-glass.css">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem("theme");
+        var theme = stored === "light" || stored === "dark"
+          ? stored
+          : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+        document.documentElement.dataset.theme = theme;
+      } catch (error) {
+        document.documentElement.dataset.theme = "dark";
+      }
+    }());
+  </script>
+  <script src="../../js/main.js" defer></script>
+  <script src="quiz-runner.js" defer></script>
+  <script src="../../js/liquid-glass.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">تخطّى إلى المحتوى</a>
+
+  <header class="site-header" data-header>
+    <div class="container header__inner">
+      <a class="brand" href="../../index.html" aria-label="ننجحوا كاملين">
+        <img class="brand__logo" src="../../images/logo.svg" width="36" height="36" alt="">
+        <span class="brand__name">ننجحوا كاملين</span>
+      </a>
+      <nav class="site-nav" id="primary-menu" data-menu aria-label="التنقل الرئيسي">
+        <a href="../simulators/simulators.html">المحاكيات</a>
+        <a href="../../tools/index.html">الأدوات</a>
+        <a href="../resources/index.html">الموارد</a>
+        <a href="./index.html" aria-current="true">الاختبارات</a>
+        <a href="../../index.html#how">كيف يعمل؟</a>
+      </nav>
+      <div class="header__actions">
+        <button class="icon-button" type="button" data-theme-toggle aria-pressed="false" aria-label="تبديل المظهر">
+          <svg class="icon icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>
+          <svg class="icon icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"></path></svg>
+        </button>
+        <button class="menu-button" type="button" data-menu-toggle aria-expanded="false" aria-controls="primary-menu" aria-label="فتح القائمة">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="resources-hero quiz-hero" aria-labelledby="quiz-title">
+      <div class="container">
+        <div class="resources-hero__copy">
+          <span class="eyebrow">اختبار</span>
+          <h1 id="quiz-title" data-quiz-title>جار تحميل الاختبار...</h1>
+          <p data-quiz-description></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="container resources-content">
+      <section class="quiz-runner" data-quiz-status aria-live="polite">
+        <div data-quiz-intro>
+          <h2>اختر مدة الاختبار</h2>
+          <p>الاختبار القصير يقيس مستواك حتى C1. الاختبار الكامل يصل إلى C2 ويستخدم المزيد من الأسئلة للفصل بدقة أكبر.</p>
+          <div class="quiz-mode-grid">
+            <button class="quiz-mode-card" type="button" data-test-length="20">
+              <strong>اختبار قصير</strong>
+              <span>20 سؤالًا — حتى C1</span>
+            </button>
+            <button class="quiz-mode-card" type="button" data-test-length="30">
+              <strong>اختبار كامل</strong>
+              <span>30 سؤالًا — حتى C2</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="quiz-progress" data-quiz-progress hidden>
+          <span data-quiz-counter></span>
+          <div class="quiz-progress__track"><span data-quiz-progress-bar></span></div>
+        </div>
+
+        <article class="quiz-question" data-quiz-question dir="ltr" hidden>
+          <h2 data-question-text></h2>
+          <div class="quiz-options" data-question-options></div>
+          <div class="quiz-actions">
+            <button class="button button--secondary" type="button" data-previous disabled>السابق</button>
+            <button class="button button--secondary" type="button" data-skip>تخطي</button>
+          </div>
+        </article>
+
+        <article class="quiz-result" data-quiz-result hidden>
+          <span class="eyebrow">النتيجة التقديرية</span>
+          <h2 data-result-level></h2>
+          <p data-result-description></p>
+          <div class="quiz-result__stats">
+            <div><strong data-result-accuracy></strong><span>الدقة الموزونة</span></div>
+            <div><strong data-result-count></strong><span>عدد الأسئلة</span></div>
+          </div>
+          <button class="button button--primary" type="button" data-restart>إعادة الاختبار</button>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <a class="brand" href="../../index.html">
+        <img class="brand__logo" src="../../images/logo.svg" width="32" height="32" alt="">
+        <span class="brand__name">ننجحوا كاملين</span>
+      </a>
+      <p>مشروع طلابي مجاني لكل طلبة المغرب</p>
+      <p>© 2026</p>
+      <p>نحو تعليم أفضل</p>
+    </div>
+  </footer>
+</body>
+</html>
