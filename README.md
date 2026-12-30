@@ -1,5 +1,3 @@
-admin@nnjhokamlin.com
-1234567
 
 # ننجحوا كاملين
 
